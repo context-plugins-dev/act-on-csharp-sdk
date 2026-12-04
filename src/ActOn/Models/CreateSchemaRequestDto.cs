@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using ActOn.Core.Extensions;
 using ActOn.Core.Models;
 
 namespace ActOn.Models;
@@ -88,4 +90,46 @@ public record CreateSchemaRequestDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(CreateSchemaRequestDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && DataType.ValueEquals(other.DataType)
+            && Fields.ValueEquals(other.Fields)
+            && RequiredFields.ValueEquals(other.RequiredFields)
+            && UniqueFieldSet.ValueEquals(other.UniqueFieldSet)
+            && EventTimestampField.ValueEquals(other.EventTimestampField)
+            && PrimaryEmailField.ValueEquals(other.PrimaryEmailField)
+            && ExternalIdField.ValueEquals(other.ExternalIdField)
+            && ObjectTypeField.ValueEquals(other.ObjectTypeField)
+            && Relationships.ValueEquals(other.Relationships)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(DataType);
+        hash.AddValue(Fields);
+        hash.AddValue(RequiredFields);
+        hash.AddValue(UniqueFieldSet);
+        hash.AddValue(EventTimestampField);
+        hash.AddValue(PrimaryEmailField);
+        hash.AddValue(ExternalIdField);
+        hash.AddValue(ObjectTypeField);
+        hash.AddValue(Relationships);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

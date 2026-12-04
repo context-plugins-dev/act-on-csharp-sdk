@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -29,14 +31,14 @@ public sealed class CustomEvents
     /// Get upload custom event status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get the status of a custom event upload a simple HTTP GET to the Fact &amp; Reporting API
     /// </remarks>
-    public Task<object> GetUploadCustomEventStatus(GetUploadCustomEventStatusRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetUploadCustomEventStatus(GetUploadCustomEventStatusRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -46,7 +48,7 @@ public sealed class CustomEvents
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -56,14 +58,14 @@ public sealed class CustomEvents
     /// Upload custom events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Upload a set of custom events with a simple HTTP POST to the Fact API.
     /// </remarks>
-    public Task<object> UploadCustomEvents(UploadCustomEventsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UploadCustomEvents(UploadCustomEventsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -73,7 +75,7 @@ public sealed class CustomEvents
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,

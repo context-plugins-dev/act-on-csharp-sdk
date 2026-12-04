@@ -5,7 +5,7 @@ using ActOn.Core.Enum;
 namespace ActOn.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<IngestMode>))]
-public sealed record IngestMode : OpenStringEnum<IngestMode>
+public sealed class IngestMode : OpenStringEnum<IngestMode>
 {
     private IngestMode(string value) : base(value)
     {

@@ -12,9 +12,9 @@ Accessor: `client.CustomDataQueryApi` · Source: `src/ActOn/Api/CustomDataQueryA
 - **Auth**: `options.BearerAuth`
 - **Signature**: `CacheHydrationPreflight(CacheHydrationPreflightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CacheHydrationPreflightError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -28,9 +28,9 @@ Accessor: `client.CustomDataQueryApi` · Source: `src/ActOn/Api/CustomDataQueryA
 - **Auth**: `options.BearerAuth`
 - **Signature**: `InternalQueryData(InternalQueryDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `DatasetId`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<InternalQueryDataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -45,9 +45,9 @@ Accessor: `client.CustomDataQueryApi` · Source: `src/ActOn/Api/CustomDataQueryA
 - **Auth**: `options.BearerAuth`
 - **Signature**: `QueryData(QueryDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `DatasetId`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<QueryDataError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

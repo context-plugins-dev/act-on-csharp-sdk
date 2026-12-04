@@ -13,13 +13,13 @@ Accessor: `client.Ete` · Source: `src/ActOn/Api/Ete.cs` · 1 operation
   - required: `Accountid`, `Templateid`
 - **Returns**: `EteV1EmailResponse`
 - **Error**: `ApiException<EteRequestError>` — **Case A (typed)**
-- **Error accessors**: `TryGetEteV1EmailResponse1([NotNullWhen(true)] out EteV1EmailResponse1? value)` [400] · `TryGetEteV1Email500Error1([NotNullWhen(true)] out EteV1Email500Error1? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetEteV1EmailResponseEteRequest([NotNullWhen(true)] out EteV1EmailResponseEteRequest? value)` [400] · `TryGetEteV1Email500ErrorEteRequest([NotNullWhen(true)] out EteV1Email500ErrorEteRequest? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `EteRequest` | `src/ActOn/Requests/Ete/EteRequest.cs` |
 | `EteV1EmailResponse` | `src/ActOn/Models/EteV1EmailResponse.cs` |
 | `EteRequestError` | `src/ActOn/Errors/EteRequestError.cs` |
-| `EteV1EmailResponse1` | `src/ActOn/Models/AnyOf/EteV1EmailResponse1.cs` |
-| `EteV1Email500Error1` | `src/ActOn/Models/EteV1Email500Error1.cs` |
+| `EteV1EmailResponseEteRequest` | `src/ActOn/Models/AnyOf/EteV1EmailResponseEteRequest.cs` |
+| `EteV1Email500ErrorEteRequest` | `src/ActOn/Models/EteV1Email500ErrorEteRequest.cs` |
 

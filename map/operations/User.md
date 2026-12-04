@@ -23,7 +23,7 @@ Accessor: `client.User` · Source: `src/ActOn/Api/User.cs` · 3 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteAccountUser(DeleteAccountUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Email`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -34,7 +34,7 @@ Accessor: `client.User` · Source: `src/ActOn/Api/User.cs` · 3 operations
 
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteAccountUsers(DeleteAccountUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

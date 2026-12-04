@@ -10,20 +10,20 @@ Accessor: `client.Footer` · Source: `src/ActOn/Api/Footer.cs` · 5 operations
 
 - **Auth**: `options.Sec0`
 - **Signature**: `AddANewFooter(AddANewFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `AddANewFooterRequest` | `src/ActOn/Requests/Footer/AddANewFooterRequest.cs` |
-| `Api1FooterRequest1` | `src/ActOn/Models/Api1FooterRequest1.cs` |
+| `Api1FooterRequestAddANewFooter` | `src/ActOn/Models/Api1FooterRequestAddANewFooter.cs` |
 
 ### DeleteAFooter
 
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteAFooter(DeleteAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -35,7 +35,7 @@ Accessor: `client.Footer` · Source: `src/ActOn/Api/Footer.cs` · 5 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAFooter(GetAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -46,7 +46,7 @@ Accessor: `client.Footer` · Source: `src/ActOn/Api/Footer.cs` · 5 operations
 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetFooterList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 ### UpdateAFooter
@@ -54,7 +54,7 @@ Accessor: `client.Footer` · Source: `src/ActOn/Api/Footer.cs` · 5 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateAFooter(UpdateAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

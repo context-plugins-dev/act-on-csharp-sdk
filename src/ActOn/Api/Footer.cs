@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -29,9 +31,9 @@ public sealed class Footer
     /// Add a new footer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Add a new footer to your account. To view default formatting for footers, use the Get footer list API. The default footer (id 0) contains standard elements that you might want to re-use while creating a new footer.
@@ -40,7 +42,7 @@ public sealed class Footer
     /// NOTE: the request must be URL form encoded.
     /// </para>
     /// </remarks>
-    public Task<object> AddANewFooter(AddANewFooterRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> AddANewFooter(AddANewFooterRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -50,7 +52,7 @@ public sealed class Footer
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -60,14 +62,14 @@ public sealed class Footer
     /// Delete a footer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Delete an existing footer from the account.
     /// </remarks>
-    public Task<object> DeleteAFooter(DeleteAFooterRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteAFooter(DeleteAFooterRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -77,7 +79,7 @@ public sealed class Footer
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -87,14 +89,14 @@ public sealed class Footer
     /// Get a footer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get the specified footer by ID. Act-On assigns integer IDs to footers in numerical order when added, starting with the default footer with ID of 0 at account initiation.
     /// </remarks>
-    public Task<object> GetAFooter(GetAFooterRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAFooter(GetAFooterRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -104,7 +106,7 @@ public sealed class Footer
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -113,14 +115,14 @@ public sealed class Footer
     /// <summary>
     /// Get footer list
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get a list of footers in your account.
     /// </remarks>
-    public Task<object> GetFooterList(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetFooterList(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/api/1/footer"),
@@ -129,7 +131,7 @@ public sealed class Footer
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -139,14 +141,14 @@ public sealed class Footer
     /// Update a footer
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Update an existing footer in the account.
     /// </remarks>
-    public Task<object> UpdateAFooter(UpdateAFooterRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateAFooter(UpdateAFooterRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -156,7 +158,7 @@ public sealed class Footer
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,

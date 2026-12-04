@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// An optional attribute to specify how text strings are identified. (QUOTE is for "double quote". SIMPLE_QUOTE is a 'single quote'.)
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Quote>))]
-public sealed record Quote : OpenStringEnum<Quote>
+public sealed class Quote : OpenStringEnum<Quote>
 {
     private Quote(string value) : base(value)
     {

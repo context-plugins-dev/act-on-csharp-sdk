@@ -12,5 +12,5 @@ public sealed record UpdateALogoRequest
     /// </summary>
     public required string Id { get; init; }
 
-    public Api1LogoRequest1? Body { get; init; }
+    public Api1LogoRequestUpdateALogo? Body { get; init; }
 }

@@ -11,7 +11,7 @@ Accessor: `client.Page` · Source: `src/ActOn/Api/Page.cs` · 5 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteLandingPage(DeleteLandingPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -23,7 +23,7 @@ Accessor: `client.Page` · Source: `src/ActOn/Api/Page.cs` · 5 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetLandingPage(GetLandingPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -48,21 +48,21 @@ Accessor: `client.Page` · Source: `src/ActOn/Api/Page.cs` · 5 operations
   - required: `Id`
 - **Returns**: `Api1PageReportResponse`
 - **Error**: `ApiException<GetLandingPageReportError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApi1PageReport400Error1([NotNullWhen(true)] out Api1PageReport400Error1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApi1PageReport400ErrorGetLandingPageReport([NotNullWhen(true)] out Api1PageReport400ErrorGetLandingPageReport? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetLandingPageReportRequest` | `src/ActOn/Requests/Page/GetLandingPageReportRequest.cs` |
 | `Api1PageReportResponse` | `src/ActOn/Models/Api1PageReportResponse.cs` |
 | `GetLandingPageReportError` | `src/ActOn/Errors/GetLandingPageReportError.cs` |
-| `Api1PageReport400Error1` | `src/ActOn/Models/Api1PageReport400Error1.cs` |
+| `Api1PageReport400ErrorGetLandingPageReport` | `src/ActOn/Models/Api1PageReport400ErrorGetLandingPageReport.cs` |
 
 ### GetLandingPageUrls
 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetLandingPageUrls(GetLandingPageUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

@@ -12,5 +12,5 @@ public sealed record UpdateAnImageRequest
     /// </summary>
     public required string Id { get; init; }
 
-    public Api1ImageRequest1? Body { get; init; }
+    public Api1ImageRequestUpdateAnImage? Body { get; init; }
 }

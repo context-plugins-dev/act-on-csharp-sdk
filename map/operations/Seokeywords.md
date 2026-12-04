@@ -11,7 +11,7 @@ Accessor: `client.Seokeywords` · Source: `src/ActOn/Api/Seokeywords.cs` · 1 op
 - **Auth**: `options.Sec0`
 - **Signature**: `GetSeoKeywords(GetSeoKeywordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `url` ← `Url`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

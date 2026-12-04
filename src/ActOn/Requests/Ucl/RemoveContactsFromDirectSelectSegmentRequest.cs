@@ -17,5 +17,5 @@ public sealed record RemoveContactsFromDirectSelectSegmentRequest
     /// </summary>
     public required string SegmentId { get; init; }
 
-    public UclV2SegmentContactsRequest1? Body { get; init; }
+    public UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment? Body { get; init; }
 }

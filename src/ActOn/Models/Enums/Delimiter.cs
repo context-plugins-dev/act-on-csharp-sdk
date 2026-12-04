@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// An optional attribute to specify CSV delimiter (acknowledging that if you use something other than a comma, the file is no longer a CSV...)
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Delimiter>))]
-public sealed record Delimiter : OpenStringEnum<Delimiter>
+public sealed class Delimiter : OpenStringEnum<Delimiter>
 {
     private Delimiter(string value) : base(value)
     {

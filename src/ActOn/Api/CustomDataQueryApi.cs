@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -32,14 +34,14 @@ public sealed class CustomDataQueryApi
     /// Cache hydration preflight for query performance
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CacheHydrationPreflightError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Performs cache hydration to optimize subsequent query performance
     /// </remarks>
-    public Task<object> CacheHydrationPreflight(CacheHydrationPreflightRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CacheHydrationPreflight(CacheHydrationPreflightRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -49,7 +51,7 @@ public sealed class CustomDataQueryApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CacheHydrationPreflightError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -59,14 +61,14 @@ public sealed class CustomDataQueryApi
     /// Internal query data from a custom object dataset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="InternalQueryDataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Performs an internal query on custom object data with a simple join with Account Object Context
     /// </remarks>
-    public Task<object> InternalQueryData(InternalQueryDataRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> InternalQueryData(InternalQueryDataRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -81,7 +83,7 @@ public sealed class CustomDataQueryApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             InternalQueryDataError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -91,14 +93,14 @@ public sealed class CustomDataQueryApi
     /// Query data from a Custom Data dataset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="QueryDataError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Performs a query on Custom Data dataset with a simple join with Account Object Context
     /// </remarks>
-    public Task<object> QueryData(QueryDataRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> QueryData(QueryDataRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -113,7 +115,7 @@ public sealed class CustomDataQueryApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             QueryDataError.Response,
             _auth.BearerAuth,
             requestOptions,

@@ -11,7 +11,7 @@ Accessor: `client.Program` · Source: `src/ActOn/Api/Program.cs` · 1 operation
 - **Auth**: `options.Sec0`
 - **Signature**: `GetListOfPrograms(GetListOfProgramsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `type` ← `Type`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

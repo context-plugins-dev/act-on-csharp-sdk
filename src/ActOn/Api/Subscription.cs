@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -28,7 +30,7 @@ public sealed class Subscription
     /// <summary>
     /// Get Subscription Categories
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -54,14 +56,14 @@ public sealed class Subscription
     /// Get subscription opt-outs by category
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Download list of records specifically opted out of a specific category
     /// </remarks>
-    public Task<object> GetSubscriptionOptOutsByCategory(GetSubscriptionOptOutsByCategoryRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetSubscriptionOptOutsByCategory(GetSubscriptionOptOutsByCategoryRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,7 +77,7 @@ public sealed class Subscription
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -85,14 +87,14 @@ public sealed class Subscription
     /// Set Multiple Subscriptions by email address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Add/remove individual records from a subscription category by email address.
     /// </remarks>
-    public Task<object> SetMultipleSubscriptionsByEmailAddress(SetMultipleSubscriptionsByEmailAddressRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> SetMultipleSubscriptionsByEmailAddress(SetMultipleSubscriptionsByEmailAddressRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,7 +104,7 @@ public sealed class Subscription
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -112,14 +114,14 @@ public sealed class Subscription
     /// Update Subscription by Email
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Add/remove individual records from a subscription category by email address.
     /// </remarks>
-    public Task<object> UpdateSubscriptionByEmail(UpdateSubscriptionByEmailRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateSubscriptionByEmail(UpdateSubscriptionByEmailRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -129,7 +131,7 @@ public sealed class Subscription
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,

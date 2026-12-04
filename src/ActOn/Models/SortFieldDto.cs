@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using ActOn.Core.Models;
 using ActOn.Models.Enums;
@@ -13,7 +14,11 @@ public record SortFieldDto
     /// Field name to sort by. Must be prefixed with 'aoc.' for Act-On Contacts fields or 'co.' for custom object fields.
     /// </summary>
     [JsonPropertyName("field")]
-    public required string Field { get; init; }
+    public required string Field
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sort direction

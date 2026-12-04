@@ -9,35 +9,36 @@ namespace ActOn.Errors;
 
 public sealed class UpdateALogoError : ApiError
 {
-    private readonly Optional<Api1Logo400Error1> _api1Logo400Error1Value;
+    private readonly Optional<Api1Logo400ErrorModel> _api1Logo400ErrorModelValue;
 
-    private UpdateALogoError(Optional<Api1Logo400Error1> api1Logo400Error1Value,
+    private UpdateALogoError(Optional<Api1Logo400ErrorModel> api1Logo400ErrorModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _api1Logo400Error1Value = api1Logo400Error1Value;
+        _api1Logo400ErrorModelValue = api1Logo400ErrorModelValue;
     }
 
-    private static UpdateALogoError AsApi1Logo400Error1(Api1Logo400Error1 value) =>
-        new(Optional<Api1Logo400Error1>.Some(value), default);
+    private static UpdateALogoError AsApi1Logo400ErrorModel(Api1Logo400ErrorModel value) =>
+        new(Optional<Api1Logo400ErrorModel>.Some(value), default);
 
     private static UpdateALogoError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetApi1Logo400Error1([NotNullWhen(true)] out Api1Logo400Error1? value) =>
-        _api1Logo400Error1Value.TryGetValue(out value);
+    public bool TryGetApi1Logo400ErrorModel([NotNullWhen(true)] out Api1Logo400ErrorModel? value) =>
+        _api1Logo400ErrorModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<Api1Logo400Error1, TResult> onApi1Logo400Error1,
+    public TResult Match<TResult>(Func<Api1Logo400ErrorModel, TResult> onApi1Logo400ErrorModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetApi1Logo400Error1(out var api1Logo400Error1Value) => onApi1Logo400Error1(
-                api1Logo400Error1Value),
+            _ when TryGetApi1Logo400ErrorModel(out var api1Logo400ErrorModelValue) => onApi1Logo400ErrorModel(
+                api1Logo400ErrorModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(UpdateALogoError)} holds no value.")
         };
 
-    public void Match(Action<Api1Logo400Error1> onApi1Logo400Error1, Action<RawError> otherwise)
+    public void Match(Action<Api1Logo400ErrorModel> onApi1Logo400ErrorModel, Action<RawError> otherwise)
     {
-        if (TryGetApi1Logo400Error1(out var api1Logo400Error1Value)) onApi1Logo400Error1(api1Logo400Error1Value);
+        if (TryGetApi1Logo400ErrorModel(out var api1Logo400ErrorModelValue)) onApi1Logo400ErrorModel(
+            api1Logo400ErrorModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(UpdateALogoError)} holds no value.");
     }
@@ -45,7 +46,7 @@ public sealed class UpdateALogoError : ApiError
     private static Task<UpdateALogoError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<Api1Logo400Error1>().As(AsApi1Logo400Error1),
+            400 => response.Json<Api1Logo400ErrorModel>().As(AsApi1Logo400ErrorModel),
             _ => response.RawBody().As(AsFallback)
         };
 

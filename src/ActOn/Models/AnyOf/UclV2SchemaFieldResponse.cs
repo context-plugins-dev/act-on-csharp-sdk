@@ -66,6 +66,50 @@ public record UclV2SchemaFieldResponse
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(UclV2SchemaFieldResponse)} holds no value.");
     }
+
+    public virtual bool Equals(UclV2SchemaFieldResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetNewStandardField(out var value) => other.TryGetNewStandardField(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetNewCustomField(out var value) => other.TryGetNewCustomField(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetNewStandardField(out var newStandardFieldValue))
+        {
+            hash.Add(0);
+            hash.AddValue(newStandardFieldValue);
+        }
+        else if (TryGetNewCustomField(out var newCustomFieldValue))
+        {
+            hash.Add(1);
+            hash.AddValue(newCustomFieldValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class UclV2SchemaFieldResponseConverter : JsonConverter<UclV2SchemaFieldResponse>

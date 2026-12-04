@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -32,14 +33,14 @@ public sealed class Media
     /// Add a media file
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponse2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponseWithStatus"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddAMediaFileError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Add a media file to your account.
     /// </remarks>
-    public Task<Api1MediaResponse2> AddAMediaFile(AddAMediaFileRequest request,
+    public Task<Api1MediaResponseWithStatus> AddAMediaFile(AddAMediaFileRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -49,7 +50,7 @@ public sealed class Media
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<Api1MediaResponse2>(),
+            JsonResponse.Create<Api1MediaResponseWithStatus>(),
             AddAMediaFileError.Response,
             _auth.Sec0,
             requestOptions,
@@ -59,14 +60,14 @@ public sealed class Media
     /// Delete a media object
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponse3"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponseDeleteAMediaObject"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAMediaObjectError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Delete a media file from your account.
     /// </remarks>
-    public Task<Api1MediaResponse3> DeleteAMediaObject(DeleteAMediaObjectRequest request,
+    public Task<Api1MediaResponseDeleteAMediaObject> DeleteAMediaObject(DeleteAMediaObjectRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -76,7 +77,7 @@ public sealed class Media
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<Api1MediaResponse3>(),
+            JsonResponse.Create<Api1MediaResponseDeleteAMediaObject>(),
             DeleteAMediaObjectError.Response,
             _auth.Sec0,
             requestOptions,
@@ -86,7 +87,7 @@ public sealed class Media
     /// Get a media timeline report
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Api1MediaReportTimelineResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAMediaTimelineReportError"/> when the server returns an error response.</exception>
@@ -113,7 +114,7 @@ public sealed class Media
     /// Get a media view report
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Api1MediaReportViewsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAMediaViewReportError"/> when the server returns an error response.</exception>
@@ -140,14 +141,14 @@ public sealed class Media
     /// Get media file
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponseGetMediaFile"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Gets a path to the specified media file that was previously added to your account.
     /// </remarks>
-    public Task<Api1MediaResponse1> GetMediaFile(GetMediaFileRequest request,
+    public Task<Api1MediaResponseGetMediaFile> GetMediaFile(GetMediaFileRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -157,7 +158,7 @@ public sealed class Media
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Api1MediaResponse1>(),
+            JsonResponse.Create<Api1MediaResponseGetMediaFile>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -166,7 +167,7 @@ public sealed class Media
     /// <summary>
     /// Get media list
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Api1MediaResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -192,14 +193,14 @@ public sealed class Media
     /// Get media message report
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get a media message report from your account.
     /// </remarks>
-    public Task<object> GetMediaMessageReport(GetMediaMessageReportRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetMediaMessageReport(GetMediaMessageReportRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -209,7 +210,7 @@ public sealed class Media
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -219,7 +220,7 @@ public sealed class Media
     /// Get media report
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaReportResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMediaReportError"/> when the server returns an error response.</exception>
@@ -246,14 +247,14 @@ public sealed class Media
     /// Update Media File
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponse2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1MediaResponseWithStatus"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateMediaFileError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Update/replace an existing media file in your account.
     /// </remarks>
-    public Task<Api1MediaResponse2> UpdateMediaFile(UpdateMediaFileRequest request,
+    public Task<Api1MediaResponseWithStatus> UpdateMediaFile(UpdateMediaFileRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -263,7 +264,7 @@ public sealed class Media
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<Api1MediaResponse2>(),
+            JsonResponse.Create<Api1MediaResponseWithStatus>(),
             UpdateMediaFileError.Response,
             _auth.Sec0,
             requestOptions,

@@ -10,53 +10,57 @@ namespace ActOn.Errors;
 
 public sealed class EteRequestError : ApiError
 {
-    private readonly Optional<EteV1Email500Error1> _eteV1Email500Error1Value;
+    private readonly Optional<EteV1Email500ErrorEteRequest> _eteV1Email500ErrorEteRequestValue;
 
-    private readonly Optional<EteV1EmailResponse1> _eteV1EmailResponse1Value;
+    private readonly Optional<EteV1EmailResponseEteRequest> _eteV1EmailResponseEteRequestValue;
 
-    private EteRequestError(Optional<EteV1Email500Error1> eteV1Email500Error1Value,
-        Optional<EteV1EmailResponse1> eteV1EmailResponse1Value,
+    private EteRequestError(Optional<EteV1Email500ErrorEteRequest> eteV1Email500ErrorEteRequestValue,
+        Optional<EteV1EmailResponseEteRequest> eteV1EmailResponseEteRequestValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _eteV1Email500Error1Value = eteV1Email500Error1Value;
-        _eteV1EmailResponse1Value = eteV1EmailResponse1Value;
+        _eteV1Email500ErrorEteRequestValue = eteV1Email500ErrorEteRequestValue;
+        _eteV1EmailResponseEteRequestValue = eteV1EmailResponseEteRequestValue;
     }
 
-    private static EteRequestError AsEteV1Email500Error1(EteV1Email500Error1 value) =>
-        new(Optional<EteV1Email500Error1>.Some(value), default, default);
+    private static EteRequestError AsEteV1Email500ErrorEteRequest(EteV1Email500ErrorEteRequest value) =>
+        new(Optional<EteV1Email500ErrorEteRequest>.Some(value), default, default);
 
-    private static EteRequestError AsEteV1EmailResponse1(EteV1EmailResponse1 value) =>
-        new(default, Optional<EteV1EmailResponse1>.Some(value), default);
+    private static EteRequestError AsEteV1EmailResponseEteRequest(EteV1EmailResponseEteRequest value) =>
+        new(default, Optional<EteV1EmailResponseEteRequest>.Some(value), default);
 
     private static EteRequestError AsFallback(RawError value) => new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetEteV1Email500Error1([NotNullWhen(true)] out EteV1Email500Error1? value) =>
-        _eteV1Email500Error1Value.TryGetValue(out value);
+    public bool TryGetEteV1Email500ErrorEteRequest([NotNullWhen(true)] out EteV1Email500ErrorEteRequest? value) =>
+        _eteV1Email500ErrorEteRequestValue.TryGetValue(out value);
 
-    public bool TryGetEteV1EmailResponse1([NotNullWhen(true)] out EteV1EmailResponse1? value) =>
-        _eteV1EmailResponse1Value.TryGetValue(out value);
+    public bool TryGetEteV1EmailResponseEteRequest([NotNullWhen(true)] out EteV1EmailResponseEteRequest? value) =>
+        _eteV1EmailResponseEteRequestValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<EteV1Email500Error1, TResult> onEteV1Email500Error1,
-        Func<EteV1EmailResponse1, TResult> onEteV1EmailResponse1,
+    public TResult Match<TResult>(Func<EteV1Email500ErrorEteRequest, TResult> onEteV1Email500ErrorEteRequest,
+        Func<EteV1EmailResponseEteRequest, TResult> onEteV1EmailResponseEteRequest,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetEteV1Email500Error1(out var eteV1Email500Error1Value) => onEteV1Email500Error1(
-                eteV1Email500Error1Value),
-            _ when TryGetEteV1EmailResponse1(out var eteV1EmailResponse1Value) => onEteV1EmailResponse1(
-                eteV1EmailResponse1Value),
+            _ when TryGetEteV1Email500ErrorEteRequest(
+                out var eteV1Email500ErrorEteRequestValue) => onEteV1Email500ErrorEteRequest(
+                eteV1Email500ErrorEteRequestValue),
+            _ when TryGetEteV1EmailResponseEteRequest(
+                out var eteV1EmailResponseEteRequestValue) => onEteV1EmailResponseEteRequest(
+                eteV1EmailResponseEteRequestValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(EteRequestError)} holds no value.")
         };
 
-    public void Match(Action<EteV1Email500Error1> onEteV1Email500Error1,
-        Action<EteV1EmailResponse1> onEteV1EmailResponse1,
+    public void Match(Action<EteV1Email500ErrorEteRequest> onEteV1Email500ErrorEteRequest,
+        Action<EteV1EmailResponseEteRequest> onEteV1EmailResponseEteRequest,
         Action<RawError> otherwise)
     {
-        if (TryGetEteV1Email500Error1(out var eteV1Email500Error1Value)) onEteV1Email500Error1(
-            eteV1Email500Error1Value);
-        else if (TryGetEteV1EmailResponse1(out var eteV1EmailResponse1Value)) onEteV1EmailResponse1(
-            eteV1EmailResponse1Value);
+        if (TryGetEteV1Email500ErrorEteRequest(
+            out var eteV1Email500ErrorEteRequestValue)) onEteV1Email500ErrorEteRequest(
+            eteV1Email500ErrorEteRequestValue);
+        else if (TryGetEteV1EmailResponseEteRequest(
+            out var eteV1EmailResponseEteRequestValue)) onEteV1EmailResponseEteRequest(
+            eteV1EmailResponseEteRequestValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(EteRequestError)} holds no value.");
     }
@@ -64,8 +68,8 @@ public sealed class EteRequestError : ApiError
     private static Task<EteRequestError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<EteV1EmailResponse1>().As(AsEteV1EmailResponse1),
-            500 => response.Json<EteV1Email500Error1>().As(AsEteV1Email500Error1),
+            400 => response.Json<EteV1EmailResponseEteRequest>().As(AsEteV1EmailResponseEteRequest),
+            500 => response.Json<EteV1Email500ErrorEteRequest>().As(AsEteV1Email500ErrorEteRequest),
             _ => response.RawBody().As(AsFallback)
         };
 

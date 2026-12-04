@@ -18,7 +18,7 @@ Accessor: `client.Subscription` · Source: `src/ActOn/Api/Subscription.cs` · 4 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetSubscriptionOptOutsByCategory(GetSubscriptionOptOutsByCategoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `category` ← `Category`, `count` ← `Count`, `offset` ← `Offset`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -29,7 +29,7 @@ Accessor: `client.Subscription` · Source: `src/ActOn/Api/Subscription.cs` · 4 
 
 - **Auth**: `options.Sec0`
 - **Signature**: `SetMultipleSubscriptionsByEmailAddress(SetMultipleSubscriptionsByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -41,7 +41,7 @@ Accessor: `client.Subscription` · Source: `src/ActOn/Api/Subscription.cs` · 4 
 
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateSubscriptionByEmail(UpdateSubscriptionByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

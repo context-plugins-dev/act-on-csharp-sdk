@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// Include to select one of the standard contact fields
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StandardFieldMapping>))]
-public sealed record StandardFieldMapping : OpenStringEnum<StandardFieldMapping>
+public sealed class StandardFieldMapping : OpenStringEnum<StandardFieldMapping>
 {
     private StandardFieldMapping(string value) : base(value)
     {

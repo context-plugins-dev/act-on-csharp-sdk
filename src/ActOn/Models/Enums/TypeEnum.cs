@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// The type of the column
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeEnum>))]
-public sealed record TypeEnum : OpenStringEnum<TypeEnum>
+public sealed class TypeEnum : OpenStringEnum<TypeEnum>
 {
     private TypeEnum(string value) : base(value)
     {

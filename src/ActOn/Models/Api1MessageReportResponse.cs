@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using ActOn.Core.Extensions;
 using ActOn.Core.Models;
 
 namespace ActOn.Models;
@@ -100,8 +103,76 @@ public record Api1MessageReportResponse
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("suppressedon")]
-    public IReadOnlyList<object>? Suppressedon { get; init; }
+    public IReadOnlyList<JsonElement>? Suppressedon { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Api1MessageReportResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Status.ValueEquals(other.Status)
+            && Sent.ValueEquals(other.Sent)
+            && Delivered.ValueEquals(other.Delivered)
+            && Bounced.ValueEquals(other.Bounced)
+            && HardBounced.ValueEquals(other.HardBounced)
+            && SoftBounced.ValueEquals(other.SoftBounced)
+            && Opened.ValueEquals(other.Opened)
+            && Effectiveopened.ValueEquals(other.Effectiveopened)
+            && Clicked.ValueEquals(other.Clicked)
+            && Notsent.ValueEquals(other.Notsent)
+            && Notopened.ValueEquals(other.Notopened)
+            && Optout.ValueEquals(other.Optout)
+            && Spam.ValueEquals(other.Spam)
+            && LastOpen.ValueEquals(other.LastOpen)
+            && LastClick.ValueEquals(other.LastClick)
+            && LastOpenTs.ValueEquals(other.LastOpenTs)
+            && LastClickTs.ValueEquals(other.LastClickTs)
+            && Rebroadcast.ValueEquals(other.Rebroadcast)
+            && RebroadcastClick.ValueEquals(other.RebroadcastClick)
+            && MsgId.ValueEquals(other.MsgId)
+            && Subject.ValueEquals(other.Subject)
+            && Title.ValueEquals(other.Title)
+            && Sentto.ValueEquals(other.Sentto)
+            && Suppressedon.ValueEquals(other.Suppressedon)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Status);
+        hash.AddValue(Sent);
+        hash.AddValue(Delivered);
+        hash.AddValue(Bounced);
+        hash.AddValue(HardBounced);
+        hash.AddValue(SoftBounced);
+        hash.AddValue(Opened);
+        hash.AddValue(Effectiveopened);
+        hash.AddValue(Clicked);
+        hash.AddValue(Notsent);
+        hash.AddValue(Notopened);
+        hash.AddValue(Optout);
+        hash.AddValue(Spam);
+        hash.AddValue(LastOpen);
+        hash.AddValue(LastClick);
+        hash.AddValue(LastOpenTs);
+        hash.AddValue(LastClickTs);
+        hash.AddValue(Rebroadcast);
+        hash.AddValue(RebroadcastClick);
+        hash.AddValue(MsgId);
+        hash.AddValue(Subject);
+        hash.AddValue(Title);
+        hash.AddValue(Sentto);
+        hash.AddValue(Suppressedon);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

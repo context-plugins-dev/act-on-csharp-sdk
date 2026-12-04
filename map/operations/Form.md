@@ -11,7 +11,7 @@ Accessor: `client.Form` · Source: `src/ActOn/Api/Form.cs` · 3 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetClassicFormUrls(GetClassicFormUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -36,12 +36,12 @@ Accessor: `client.Form` · Source: `src/ActOn/Api/Form.cs` · 3 operations
   - required: `Id`
 - **Returns**: `Api1FormReportResponse`
 - **Error**: `ApiException<GetFormReportError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApi1FormReport400Error1([NotNullWhen(true)] out Api1FormReport400Error1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApi1FormReport400ErrorGetFormReport([NotNullWhen(true)] out Api1FormReport400ErrorGetFormReport? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetFormReportRequest` | `src/ActOn/Requests/Form/GetFormReportRequest.cs` |
 | `Api1FormReportResponse` | `src/ActOn/Models/Api1FormReportResponse.cs` |
 | `GetFormReportError` | `src/ActOn/Errors/GetFormReportError.cs` |
-| `Api1FormReport400Error1` | `src/ActOn/Models/Api1FormReport400Error1.cs` |
+| `Api1FormReport400ErrorGetFormReport` | `src/ActOn/Models/Api1FormReport400ErrorGetFormReport.cs` |
 

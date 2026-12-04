@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// Selection strategy for the base data when duplicates exist. If not provided, defaults to 'last'
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<BaseSelector>))]
-public sealed record BaseSelector : OpenStringEnum<BaseSelector>
+public sealed class BaseSelector : OpenStringEnum<BaseSelector>
 {
     private BaseSelector(string value) : base(value)
     {

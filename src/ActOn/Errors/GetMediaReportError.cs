@@ -9,36 +9,39 @@ namespace ActOn.Errors;
 
 public sealed class GetMediaReportError : ApiError
 {
-    private readonly Optional<Api1MediaReport400Error1> _api1MediaReport400Error1Value;
+    private readonly Optional<Api1MediaReport400ErrorGetMediaReport> _api1MediaReport400ErrorGetMediaReportValue;
 
-    private GetMediaReportError(Optional<Api1MediaReport400Error1> api1MediaReport400Error1Value,
+    private GetMediaReportError(Optional<Api1MediaReport400ErrorGetMediaReport> api1MediaReport400ErrorGetMediaReportValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _api1MediaReport400Error1Value = api1MediaReport400Error1Value;
+        _api1MediaReport400ErrorGetMediaReportValue = api1MediaReport400ErrorGetMediaReportValue;
     }
 
-    private static GetMediaReportError AsApi1MediaReport400Error1(Api1MediaReport400Error1 value) =>
-        new(Optional<Api1MediaReport400Error1>.Some(value), default);
+    private static GetMediaReportError AsApi1MediaReport400ErrorGetMediaReport(Api1MediaReport400ErrorGetMediaReport value) =>
+        new(Optional<Api1MediaReport400ErrorGetMediaReport>.Some(value), default);
 
     private static GetMediaReportError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetApi1MediaReport400Error1([NotNullWhen(true)] out Api1MediaReport400Error1? value) =>
-        _api1MediaReport400Error1Value.TryGetValue(out value);
+    public bool TryGetApi1MediaReport400ErrorGetMediaReport([NotNullWhen(true)] out Api1MediaReport400ErrorGetMediaReport? value) =>
+        _api1MediaReport400ErrorGetMediaReportValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<Api1MediaReport400Error1, TResult> onApi1MediaReport400Error1,
+    public TResult Match<TResult>(Func<Api1MediaReport400ErrorGetMediaReport, TResult> onApi1MediaReport400ErrorGetMediaReport,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetApi1MediaReport400Error1(out var api1MediaReport400Error1Value) => onApi1MediaReport400Error1(
-                api1MediaReport400Error1Value),
+            _ when TryGetApi1MediaReport400ErrorGetMediaReport(
+                out var api1MediaReport400ErrorGetMediaReportValue) => onApi1MediaReport400ErrorGetMediaReport(
+                api1MediaReport400ErrorGetMediaReportValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetMediaReportError)} holds no value.")
         };
 
-    public void Match(Action<Api1MediaReport400Error1> onApi1MediaReport400Error1, Action<RawError> otherwise)
+    public void Match(Action<Api1MediaReport400ErrorGetMediaReport> onApi1MediaReport400ErrorGetMediaReport,
+        Action<RawError> otherwise)
     {
-        if (TryGetApi1MediaReport400Error1(out var api1MediaReport400Error1Value)) onApi1MediaReport400Error1(
-            api1MediaReport400Error1Value);
+        if (TryGetApi1MediaReport400ErrorGetMediaReport(
+            out var api1MediaReport400ErrorGetMediaReportValue)) onApi1MediaReport400ErrorGetMediaReport(
+            api1MediaReport400ErrorGetMediaReportValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetMediaReportError)} holds no value.");
     }
@@ -46,7 +49,7 @@ public sealed class GetMediaReportError : ApiError
     private static Task<GetMediaReportError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<Api1MediaReport400Error1>().As(AsApi1MediaReport400Error1),
+            400 => response.Json<Api1MediaReport400ErrorGetMediaReport>().As(AsApi1MediaReport400ErrorGetMediaReport),
             _ => response.RawBody().As(AsFallback)
         };
 

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using ActOn.Core.Models;
 using ActOn.Models.Enums;
@@ -10,13 +11,21 @@ public record UclV2SchemaFieldRequest
     /// The name of the column
     /// </summary>
     [JsonPropertyName("name")]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The type of the column
     /// </summary>
     [JsonPropertyName("type")]
-    public required TypeEnum Type { get; init; }
+    public required TypeEnum Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Include to select one of the standard contact fields

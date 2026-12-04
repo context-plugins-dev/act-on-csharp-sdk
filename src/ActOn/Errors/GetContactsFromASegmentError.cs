@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -9,47 +10,49 @@ namespace ActOn.Errors;
 
 public sealed class GetContactsFromASegmentError : ApiError
 {
-    private readonly Optional<object> _anonymousObjectValue;
-
     private readonly Optional<JsonElement> _jsonElementValue;
 
-    private GetContactsFromASegmentError(Optional<object> anonymousObjectValue,
-        Optional<JsonElement> jsonElementValue,
+    private readonly Optional<IReadOnlyDictionary<string, JsonElement>> _mapOfJsonElementValue;
+
+    private GetContactsFromASegmentError(Optional<JsonElement> jsonElementValue,
+        Optional<IReadOnlyDictionary<string, JsonElement>> mapOfJsonElementValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _anonymousObjectValue = anonymousObjectValue;
         _jsonElementValue = jsonElementValue;
+        _mapOfJsonElementValue = mapOfJsonElementValue;
     }
 
-    private static GetContactsFromASegmentError AsAnonymousObject(object value) =>
-        new(Optional<object>.Some(value), default, default);
-
     private static GetContactsFromASegmentError AsJsonElement(JsonElement value) =>
-        new(default, Optional<JsonElement>.Some(value), default);
+        new(Optional<JsonElement>.Some(value), default, default);
+
+    private static GetContactsFromASegmentError AsMapOfJsonElement(IReadOnlyDictionary<string, JsonElement> value) =>
+        new(default, Optional<IReadOnlyDictionary<string, JsonElement>>.Some(value), default);
 
     private static GetContactsFromASegmentError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetAnonymousObject([NotNullWhen(true)] out object? value) =>
-        _anonymousObjectValue.TryGetValue(out value);
-
     public bool TryGetJsonElement(out JsonElement value) => _jsonElementValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<object, TResult> onAnonymousObject,
-        Func<JsonElement, TResult> onJsonElement,
+    public bool TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value) =>
+        _mapOfJsonElementValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<JsonElement, TResult> onJsonElement,
+        Func<IReadOnlyDictionary<string, JsonElement>, TResult> onMapOfJsonElement,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetAnonymousObject(out var anonymousObjectValue) => onAnonymousObject(anonymousObjectValue),
             _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
+            _ when TryGetMapOfJsonElement(out var mapOfJsonElementValue) => onMapOfJsonElement(mapOfJsonElementValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetContactsFromASegmentError)} holds no value.")
         };
 
-    public void Match(Action<object> onAnonymousObject, Action<JsonElement> onJsonElement, Action<RawError> otherwise)
+    public void Match(Action<JsonElement> onJsonElement,
+        Action<IReadOnlyDictionary<string, JsonElement>> onMapOfJsonElement,
+        Action<RawError> otherwise)
     {
-        if (TryGetAnonymousObject(out var anonymousObjectValue)) onAnonymousObject(anonymousObjectValue);
-        else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
+        if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
+        else if (TryGetMapOfJsonElement(out var mapOfJsonElementValue)) onMapOfJsonElement(mapOfJsonElementValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetContactsFromASegmentError)} holds no value.");
     }
@@ -57,7 +60,7 @@ public sealed class GetContactsFromASegmentError : ApiError
     private static Task<GetContactsFromASegmentError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<object>().As(AsAnonymousObject),
+            400 => response.Json<IReadOnlyDictionary<string, JsonElement>>().As(AsMapOfJsonElement),
             404 or 415 or 500 => response.Json<JsonElement>().As(AsJsonElement),
             _ => response.RawBody().As(AsFallback)
         };

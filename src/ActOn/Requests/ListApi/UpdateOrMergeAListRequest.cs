@@ -9,5 +9,5 @@ public sealed record UpdateOrMergeAListRequest
 {
     public required string Listid { get; init; }
 
-    public Api1ListRequest1? Body { get; init; }
+    public Api1ListRequestUpdateOrMergeAList? Body { get; init; }
 }

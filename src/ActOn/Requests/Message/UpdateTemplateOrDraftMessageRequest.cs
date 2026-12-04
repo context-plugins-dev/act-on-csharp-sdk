@@ -12,5 +12,5 @@ public sealed record UpdateTemplateOrDraftMessageRequest
     /// </summary>
     public required string Id { get; init; }
 
-    public Api1MessageRequest1? Body { get; init; }
+    public Api1MessageRequestUpdateTemplateOrDraftMessage? Body { get; init; }
 }

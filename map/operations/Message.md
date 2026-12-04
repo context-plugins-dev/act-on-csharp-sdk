@@ -10,7 +10,7 @@ Accessor: `client.Message` · Source: `src/ActOn/Api/Message.cs` · 10 operation
 
 - **Auth**: `options.Sec0`
 - **Signature**: `AddNewTemplateOrDraftMessage(AddNewTemplateOrDraftMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -23,7 +23,7 @@ Accessor: `client.Message` · Source: `src/ActOn/Api/Message.cs` · 10 operation
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteAMessage(DeleteAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -35,7 +35,7 @@ Accessor: `client.Message` · Source: `src/ActOn/Api/Message.cs` · 10 operation
 - **Auth**: `options.Sec0`
 - **Signature**: `GetMessageHtmlContents(GetMessageHtmlContentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Recid`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -62,14 +62,14 @@ Accessor: `client.Message` · Source: `src/ActOn/Api/Message.cs` · 10 operation
   - required: `Id`
 - **Returns**: `Api1MessageReportResponse`
 - **Error**: `ApiException<GetMessageReportError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApi1MessageReport400Error1([NotNullWhen(true)] out Api1MessageReport400Error1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApi1MessageReport400ErrorModel([NotNullWhen(true)] out Api1MessageReport400ErrorModel? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetMessageReportRequest` | `src/ActOn/Requests/Message/GetMessageReportRequest.cs` |
 | `Api1MessageReportResponse` | `src/ActOn/Models/Api1MessageReportResponse.cs` |
 | `GetMessageReportError` | `src/ActOn/Errors/GetMessageReportError.cs` |
-| `Api1MessageReport400Error1` | `src/ActOn/Models/Api1MessageReport400Error1.cs` |
+| `Api1MessageReport400ErrorModel` | `src/ActOn/Models/Api1MessageReport400ErrorModel.cs` |
 
 ### GetMessageReportByTimePeriod
 
@@ -78,13 +78,13 @@ Accessor: `client.Message` · Source: `src/ActOn/Api/Message.cs` · 10 operation
 - **Query params (wire ← C#)**: `period` ← `Period`
 - **Returns**: `JsonElement`
 - **Error**: `ApiException<GetMessageReportByTimePeriodError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApi1MessageReport400Error1([NotNullWhen(true)] out Api1MessageReport400Error1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApi1MessageReport400ErrorModel([NotNullWhen(true)] out Api1MessageReport400ErrorModel? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetMessageReportByTimePeriodRequest` | `src/ActOn/Requests/Message/GetMessageReportByTimePeriodRequest.cs` |
 | `GetMessageReportByTimePeriodError` | `src/ActOn/Errors/GetMessageReportByTimePeriodError.cs` |
-| `Api1MessageReport400Error1` | `src/ActOn/Models/Api1MessageReport400Error1.cs` |
+| `Api1MessageReport400ErrorModel` | `src/ActOn/Models/Api1MessageReport400ErrorModel.cs` |
 
 ### GetMessageReportDrilldown
 
@@ -92,39 +92,39 @@ Accessor: `client.Message` · Source: `src/ActOn/Api/Message.cs` · 10 operation
 - **Signature**: `GetMessageReportDrilldown(GetMessageReportDrilldownRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Drilldown`
 - **Query params (wire ← C#)**: `count` ← `Count`, `offset` ← `Offset`, `responseformat` ← `Responseformat`
-- **Returns**: `Api1MessageReportResponse1`
+- **Returns**: `Api1MessageReportResponseGetMessageReportDrilldown`
 - **Error**: `ApiException<GetMessageReportDrilldownError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApi1MessageReport400Error1([NotNullWhen(true)] out Api1MessageReport400Error1? value)` [400] · `TryGetApi1MessageReport404Error1([NotNullWhen(true)] out Api1MessageReport404Error1? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApi1MessageReport400ErrorModel([NotNullWhen(true)] out Api1MessageReport400ErrorModel? value)` [400] · `TryGetApi1MessageReport404ErrorGetMessageReportDrilldown([NotNullWhen(true)] out Api1MessageReport404ErrorGetMessageReportDrilldown? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetMessageReportDrilldownRequest` | `src/ActOn/Requests/Message/GetMessageReportDrilldownRequest.cs` |
-| `Api1MessageReportResponse1` | `src/ActOn/Models/Api1MessageReportResponse1.cs` |
+| `Api1MessageReportResponseGetMessageReportDrilldown` | `src/ActOn/Models/Api1MessageReportResponseGetMessageReportDrilldown.cs` |
 | `GetMessageReportDrilldownError` | `src/ActOn/Errors/GetMessageReportDrilldownError.cs` |
-| `Api1MessageReport400Error1` | `src/ActOn/Models/Api1MessageReport400Error1.cs` |
-| `Api1MessageReport404Error1` | `src/ActOn/Models/Api1MessageReport404Error1.cs` |
+| `Api1MessageReport400ErrorModel` | `src/ActOn/Models/Api1MessageReport400ErrorModel.cs` |
+| `Api1MessageReport404ErrorGetMessageReportDrilldown` | `src/ActOn/Models/Api1MessageReport404ErrorGetMessageReportDrilldown.cs` |
 
 ### ResendAMessage
 
 - **Auth**: `options.Sec0`
 - **Signature**: `ResendAMessage(ResendAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Msgid`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `ResendAMessageRequest` | `src/ActOn/Requests/Message/ResendAMessageRequest.cs` |
-| `Api1MessageSendRequest1` | `src/ActOn/Models/Api1MessageSendRequest1.cs` |
+| `Api1MessageSendRequestResendAMessage` | `src/ActOn/Models/Api1MessageSendRequestResendAMessage.cs` |
 
 ### SendAMessage
 
 - **Auth**: `options.Sec0`
 - **Signature**: `SendAMessage(SendAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Msgid`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<SendAMessageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -137,11 +137,11 @@ Accessor: `client.Message` · Source: `src/ActOn/Api/Message.cs` · 10 operation
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateTemplateOrDraftMessage(UpdateTemplateOrDraftMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `UpdateTemplateOrDraftMessageRequest` | `src/ActOn/Requests/Message/UpdateTemplateOrDraftMessageRequest.cs` |
-| `Api1MessageRequest1` | `src/ActOn/Models/Api1MessageRequest1.cs` |
+| `Api1MessageRequestUpdateTemplateOrDraftMessage` | `src/ActOn/Models/Api1MessageRequestUpdateTemplateOrDraftMessage.cs` |
 

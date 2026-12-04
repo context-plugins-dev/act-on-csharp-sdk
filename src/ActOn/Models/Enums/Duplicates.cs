@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// Strategy for handling duplicates. If not provided, defaults to 'noJoinFieldsDuplicates for Custom Objects with 'one-to-one' relationship and 'noActOnContactsJoinFieldsDuplicates' for 'one-to-many' relationship
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Duplicates>))]
-public sealed record Duplicates : OpenStringEnum<Duplicates>
+public sealed class Duplicates : OpenStringEnum<Duplicates>
 {
     private Duplicates(string value) : base(value)
     {

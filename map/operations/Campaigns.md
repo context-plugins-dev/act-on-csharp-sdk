@@ -11,7 +11,7 @@ Accessor: `client.Campaigns` · Source: `src/ActOn/Api/Campaigns.cs` · 2 operat
 - **Auth**: `options.Sec0`
 - **Signature**: `GetCampaign(GetCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -22,6 +22,6 @@ Accessor: `client.Campaigns` · Source: `src/ActOn/Api/Campaigns.cs` · 2 operat
 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetCampaignsList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 

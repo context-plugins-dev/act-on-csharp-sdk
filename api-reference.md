@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [ActOnClient](src/ActOn/ActOnClient.cs)
 
 ## Account
@@ -9,7 +11,7 @@ Every operation below is shown in its throwing form. On an error status it throw
 > Source: [Account](src/ActOn/Api/Account.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GetDefinedEmailSenders(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetDefinedEmailSenders(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -33,7 +35,7 @@ Get a list of all defined email senders for the account.
 try
 {
     var response = await client.Account.GetDefinedEmailSenders();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -49,7 +51,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -66,7 +68,7 @@ catch (ApiException<RawError> ex)
 > Source: [Campaigns](src/ActOn/Api/Campaigns.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GetCampaign(GetCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetCampaign(GetCampaignRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -90,7 +92,7 @@ Use to retrieve a listing of emails by type.
 try
 {
     var response = await client.Campaigns.GetCampaign(new GetCampaignRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -116,7 +118,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -129,7 +131,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetCampaignsList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetCampaignsList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -153,7 +155,7 @@ Use to retrieve a listing of emails by type.
 try
 {
     var response = await client.Campaigns.GetCampaignsList();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -169,7 +171,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -186,7 +188,7 @@ catch (ApiException<RawError> ex)
 > Source: [CustomDataDatasetApi](src/ActOn/Api/CustomDataDatasetApi.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; CreateDataset(CreateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CreateDataset(CreateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -215,7 +217,7 @@ try
         ObjectId = "some example string",
         Body = new CreateDatasetRequestDto(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CreateDatasetError> ex)
 {
@@ -244,7 +246,7 @@ catch (ApiException<CreateDatasetError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[CreateDatasetError](src/ActOn/Errors/CreateDatasetError.cs)&gt;</code>
 
@@ -257,7 +259,7 @@ catch (ApiException<CreateDatasetError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteDataset(DeleteDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteDataset(DeleteDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -286,7 +288,7 @@ try
         ObjectId = "some example string",
         Identifier = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteDatasetError> ex)
 {
@@ -315,7 +317,7 @@ catch (ApiException<DeleteDatasetError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteDatasetError](src/ActOn/Errors/DeleteDatasetError.cs)&gt;</code>
 
@@ -328,7 +330,7 @@ catch (ApiException<DeleteDatasetError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteIds(DeleteIdsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteIds(DeleteIdsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -348,7 +350,7 @@ try
         Identifier = "some example string",
         Body = new DeleteRecordsRequestDto(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteIdsError> ex)
 {
@@ -377,7 +379,7 @@ catch (ApiException<DeleteIdsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteIdsError](src/ActOn/Errors/DeleteIdsError.cs)&gt;</code>
 
@@ -390,7 +392,7 @@ catch (ApiException<DeleteIdsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DescribeDataset(DescribeDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DescribeDataset(DescribeDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -419,7 +421,7 @@ try
         ObjectId = "some example string",
         Identifier = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DescribeDatasetError> ex)
 {
@@ -448,7 +450,7 @@ catch (ApiException<DescribeDatasetError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DescribeDatasetError](src/ActOn/Errors/DescribeDatasetError.cs)&gt;</code>
 
@@ -530,7 +532,7 @@ catch (ApiException<GetJobReportError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetJobStatus(GetJobStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetJobStatus(GetJobStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -558,7 +560,7 @@ try
         AccountId = "some example string",
         JobId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetJobStatusError> ex)
 {
@@ -587,7 +589,7 @@ catch (ApiException<GetJobStatusError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetJobStatusError](src/ActOn/Errors/GetJobStatusError.cs)&gt;</code>
 
@@ -600,7 +602,7 @@ catch (ApiException<GetJobStatusError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; IngestFile(IngestFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; IngestFile(IngestFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -630,7 +632,7 @@ try
         Identifier = "some example string",
         File = Array.Empty<byte>(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<IngestFileError> ex)
 {
@@ -659,7 +661,7 @@ catch (ApiException<IngestFileError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[IngestFileError](src/ActOn/Errors/IngestFileError.cs)&gt;</code>
 
@@ -672,7 +674,7 @@ catch (ApiException<IngestFileError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; IngestJsonStream(IngestJsonStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; IngestJsonStream(IngestJsonStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -703,7 +705,7 @@ try
         IngestMode = "some example string",
         AbortOnInvalidRow = true,
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<IngestJsonStreamError> ex)
 {
@@ -732,7 +734,7 @@ catch (ApiException<IngestJsonStreamError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[IngestJsonStreamError](src/ActOn/Errors/IngestJsonStreamError.cs)&gt;</code>
 
@@ -745,7 +747,7 @@ catch (ApiException<IngestJsonStreamError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ListAllDatasets(ListAllDatasetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ListAllDatasets(ListAllDatasetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -772,7 +774,7 @@ try
     {
         AccountId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ListAllDatasetsError> ex)
 {
@@ -801,7 +803,7 @@ catch (ApiException<ListAllDatasetsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[ListAllDatasetsError](src/ActOn/Errors/ListAllDatasetsError.cs)&gt;</code>
 
@@ -814,7 +816,7 @@ catch (ApiException<ListAllDatasetsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ListDatasetsBySchemaId(ListDatasetsBySchemaIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ListDatasetsBySchemaId(ListDatasetsBySchemaIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -842,7 +844,7 @@ try
         AccountId = "some example string",
         ObjectId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ListDatasetsBySchemaIdError> ex)
 {
@@ -871,7 +873,7 @@ catch (ApiException<ListDatasetsBySchemaIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[ListDatasetsBySchemaIdError](src/ActOn/Errors/ListDatasetsBySchemaIdError.cs)&gt;</code>
 
@@ -884,7 +886,7 @@ catch (ApiException<ListDatasetsBySchemaIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateDataset(UpdateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateDataset(UpdateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -914,7 +916,7 @@ try
         Identifier = "some example string",
         Body = new UpdateDatasetRequestDto(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateDatasetError> ex)
 {
@@ -943,7 +945,7 @@ catch (ApiException<UpdateDatasetError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateDatasetError](src/ActOn/Errors/UpdateDatasetError.cs)&gt;</code>
 
@@ -956,7 +958,7 @@ catch (ApiException<UpdateDatasetError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ValidateFile(ValidateFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ValidateFile(ValidateFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -985,7 +987,7 @@ try
         ObjectId = "some example string",
         File = Array.Empty<byte>(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<ValidateFileError> ex)
 {
@@ -1014,7 +1016,7 @@ catch (ApiException<ValidateFileError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[ValidateFileError](src/ActOn/Errors/ValidateFileError.cs)&gt;</code>
 
@@ -1031,7 +1033,7 @@ catch (ApiException<ValidateFileError> ex)
 > Source: [CustomDataQueryApi](src/ActOn/Api/CustomDataQueryApi.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; CacheHydrationPreflight(CacheHydrationPreflightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CacheHydrationPreflight(CacheHydrationPreflightRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1058,7 +1060,7 @@ try
     {
         AccountId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CacheHydrationPreflightError> ex)
 {
@@ -1087,7 +1089,7 @@ catch (ApiException<CacheHydrationPreflightError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[CacheHydrationPreflightError](src/ActOn/Errors/CacheHydrationPreflightError.cs)&gt;</code>
 
@@ -1100,7 +1102,7 @@ catch (ApiException<CacheHydrationPreflightError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; InternalQueryData(InternalQueryDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; InternalQueryData(InternalQueryDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1130,7 +1132,7 @@ try
         DatasetId = "some example string",
         Body = new DataQueryRequestDto(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<InternalQueryDataError> ex)
 {
@@ -1159,7 +1161,7 @@ catch (ApiException<InternalQueryDataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[InternalQueryDataError](src/ActOn/Errors/InternalQueryDataError.cs)&gt;</code>
 
@@ -1172,7 +1174,7 @@ catch (ApiException<InternalQueryDataError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; QueryData(QueryDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; QueryData(QueryDataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1202,7 +1204,7 @@ try
         DatasetId = "some example string",
         Body = new DataQueryRequestDto(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<QueryDataError> ex)
 {
@@ -1231,7 +1233,7 @@ catch (ApiException<QueryDataError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[QueryDataError](src/ActOn/Errors/QueryDataError.cs)&gt;</code>
 
@@ -1248,7 +1250,7 @@ catch (ApiException<QueryDataError> ex)
 > Source: [CustomDataSchemaApi](src/ActOn/Api/CustomDataSchemaApi.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; AddFields(AddFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; AddFields(AddFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1267,7 +1269,7 @@ try
         ObjectId = "some example string",
         Body = [new FieldDefinitionDto()],
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<AddFieldsError> ex)
 {
@@ -1296,7 +1298,7 @@ catch (ApiException<AddFieldsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[AddFieldsError](src/ActOn/Errors/AddFieldsError.cs)&gt;</code>
 
@@ -1309,7 +1311,7 @@ catch (ApiException<AddFieldsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; CreateSchema(CreateSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CreateSchema(CreateSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1327,7 +1329,7 @@ try
         AccountId = "some example string",
         Body = new CreateSchemaRequestDto(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CreateSchemaError> ex)
 {
@@ -1356,7 +1358,7 @@ catch (ApiException<CreateSchemaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[CreateSchemaError](src/ActOn/Errors/CreateSchemaError.cs)&gt;</code>
 
@@ -1369,7 +1371,7 @@ catch (ApiException<CreateSchemaError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteAllSchemas(DeleteAllSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteAllSchemas(DeleteAllSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1386,7 +1388,7 @@ try
     {
         AccountId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteAllSchemasError> ex)
 {
@@ -1415,7 +1417,7 @@ catch (ApiException<DeleteAllSchemasError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteAllSchemasError](src/ActOn/Errors/DeleteAllSchemasError.cs)&gt;</code>
 
@@ -1428,7 +1430,7 @@ catch (ApiException<DeleteAllSchemasError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteFields(DeleteFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteFields(DeleteFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1447,7 +1449,7 @@ try
         ObjectId = "some example string",
         Body = ["some example string"],
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteFieldsError> ex)
 {
@@ -1476,7 +1478,7 @@ catch (ApiException<DeleteFieldsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteFieldsError](src/ActOn/Errors/DeleteFieldsError.cs)&gt;</code>
 
@@ -1489,7 +1491,7 @@ catch (ApiException<DeleteFieldsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteSchema(DeleteSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteSchema(DeleteSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1507,7 +1509,7 @@ try
         AccountId = "some example string",
         ObjectId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteSchemaError> ex)
 {
@@ -1536,7 +1538,7 @@ catch (ApiException<DeleteSchemaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteSchemaError](src/ActOn/Errors/DeleteSchemaError.cs)&gt;</code>
 
@@ -1549,7 +1551,7 @@ catch (ApiException<DeleteSchemaError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAllSchemas(GetAllSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAllSchemas(GetAllSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1576,7 +1578,7 @@ try
     {
         AccountId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetAllSchemasError> ex)
 {
@@ -1605,7 +1607,7 @@ catch (ApiException<GetAllSchemasError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetAllSchemasError](src/ActOn/Errors/GetAllSchemasError.cs)&gt;</code>
 
@@ -1618,7 +1620,7 @@ catch (ApiException<GetAllSchemasError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetSchema(GetSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetSchema(GetSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1646,7 +1648,7 @@ try
         AccountId = "some example string",
         ObjectId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetSchemaError> ex)
 {
@@ -1675,7 +1677,7 @@ catch (ApiException<GetSchemaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetSchemaError](src/ActOn/Errors/GetSchemaError.cs)&gt;</code>
 
@@ -1688,7 +1690,7 @@ catch (ApiException<GetSchemaError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateFields(UpdateFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateFields(UpdateFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1717,7 +1719,7 @@ try
         ObjectId = "some example string",
         Body = [new FieldDefinitionDto()],
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateFieldsError> ex)
 {
@@ -1746,7 +1748,7 @@ catch (ApiException<UpdateFieldsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateFieldsError](src/ActOn/Errors/UpdateFieldsError.cs)&gt;</code>
 
@@ -1759,7 +1761,7 @@ catch (ApiException<UpdateFieldsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateSchema(UpdateSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateSchema(UpdateSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1778,7 +1780,7 @@ try
         ObjectId = "some example string",
         Body = new CreateSchemaRequestDto(),
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateSchemaError> ex)
 {
@@ -1807,7 +1809,7 @@ catch (ApiException<UpdateSchemaError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateSchemaError](src/ActOn/Errors/UpdateSchemaError.cs)&gt;</code>
 
@@ -1824,7 +1826,7 @@ catch (ApiException<UpdateSchemaError> ex)
 > Source: [CustomEvents](src/ActOn/Api/CustomEvents.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GetUploadCustomEventStatus(GetUploadCustomEventStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetUploadCustomEventStatus(GetUploadCustomEventStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1851,7 +1853,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -1877,7 +1879,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -1890,7 +1892,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UploadCustomEvents(UploadCustomEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UploadCustomEvents(UploadCustomEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -1914,7 +1916,7 @@ Upload a set of custom events with a simple HTTP POST to the Fact API.
 try
 {
     var response = await client.CustomEvents.UploadCustomEvents(new UploadCustomEventsRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -1940,7 +1942,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -1979,9 +1981,9 @@ try
 }
 catch (ApiException<EteRequestError> ex)
 {
-    if (ex.Error.TryGetEteV1EmailResponse1(out var error))
+    if (ex.Error.TryGetEteV1EmailResponseEteRequest(out var error))
     {
-        // TODO: Handle 'error' of type EteV1EmailResponse1
+        // TODO: Handle 'error' of type EteV1EmailResponseEteRequest
     }
 }
 ```
@@ -2021,7 +2023,7 @@ catch (ApiException<EteRequestError> ex)
 > Source: [Footer](src/ActOn/Api/Footer.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; AddANewFooter(AddANewFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; AddANewFooter(AddANewFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2048,7 +2050,7 @@ NOTE: the request must be URL form encoded.
 try
 {
     var response = await client.Footer.AddANewFooter(new AddANewFooterRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2074,7 +2076,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2087,7 +2089,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteAFooter(DeleteAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteAFooter(DeleteAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2111,7 +2113,7 @@ Delete an existing footer from the account.
 try
 {
     var response = await client.Footer.DeleteAFooter(new DeleteAFooterRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2137,7 +2139,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2150,7 +2152,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAFooter(GetAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAFooter(GetAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2174,7 +2176,7 @@ Get the specified footer by ID. Act-On assigns integer IDs to footers in numeric
 try
 {
     var response = await client.Footer.GetAFooter(new GetAFooterRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2200,7 +2202,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2213,7 +2215,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetFooterList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetFooterList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2237,7 +2239,7 @@ Get a list of footers in your account.
 try
 {
     var response = await client.Footer.GetFooterList();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2253,7 +2255,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2266,7 +2268,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateAFooter(UpdateAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateAFooter(UpdateAFooterRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2290,7 +2292,7 @@ Update an existing footer in the account.
 try
 {
     var response = await client.Footer.UpdateAFooter(new UpdateAFooterRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2316,7 +2318,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2333,7 +2335,7 @@ catch (ApiException<RawError> ex)
 > Source: [Form](src/ActOn/Api/Form.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GetClassicFormUrls(GetClassicFormUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetClassicFormUrls(GetClassicFormUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2357,7 +2359,7 @@ Get the promotional URLs associated with the specified form, by form ID. To get 
 try
 {
     var response = await client.Form.GetClassicFormUrls(new GetClassicFormUrlsRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2383,7 +2385,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2477,9 +2479,9 @@ try
 }
 catch (ApiException<GetFormReportError> ex)
 {
-    if (ex.Error.TryGetApi1FormReport400Error1(out var error))
+    if (ex.Error.TryGetApi1FormReport400ErrorGetFormReport(out var error))
     {
-        // TODO: Handle 'error' of type Api1FormReport400Error1
+        // TODO: Handle 'error' of type Api1FormReport400ErrorGetFormReport
     }
 }
 ```
@@ -2519,7 +2521,7 @@ catch (ApiException<GetFormReportError> ex)
 > Source: [Header](src/ActOn/Api/Header.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; AddAHeader(AddAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; AddAHeader(AddAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2543,7 +2545,7 @@ Add a new header to your account.
 try
 {
     var response = await client.Header.AddAHeader(new AddAHeaderRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2569,7 +2571,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2582,7 +2584,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteAHeader(DeleteAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteAHeader(DeleteAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2606,7 +2608,7 @@ Delete the specified header from your account.
 try
 {
     var response = await client.Header.DeleteAHeader(new DeleteAHeaderRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2632,7 +2634,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2645,7 +2647,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAHeader(GetAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAHeader(GetAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2669,7 +2671,7 @@ Get the specified header from your account.
 try
 {
     var response = await client.Header.GetAHeader(new GetAHeaderRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2695,7 +2697,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2708,7 +2710,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetHeaderList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetHeaderList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2732,7 +2734,7 @@ Get a list of headers in the account.
 try
 {
     var response = await client.Header.GetHeaderList();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2748,7 +2750,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2761,7 +2763,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateAHeader(UpdateAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateAHeader(UpdateAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2785,7 +2787,7 @@ Update the specified header.
 try
 {
     var response = await client.Header.UpdateAHeader(new UpdateAHeaderRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -2811,7 +2813,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -2857,9 +2859,9 @@ try
 }
 catch (ApiException<AddAnImageError> ex)
 {
-    if (ex.Error.TryGetApi1Image400Error1(out var error))
+    if (ex.Error.TryGetApi1Image400ErrorAddAnImage(out var error))
     {
-        // TODO: Handle 'error' of type Api1Image400Error1
+        // TODO: Handle 'error' of type Api1Image400ErrorAddAnImage
     }
 }
 ```
@@ -2895,7 +2897,7 @@ catch (ApiException<AddAnImageError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1ImageResponse2&gt; DeleteAnImage(DeleteAnImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1ImageResponseDeleteAnImage&gt; DeleteAnImage(DeleteAnImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2919,13 +2921,13 @@ Delete an image (by id) from your account. To obtain a list of all images in the
 try
 {
     var response = await client.Image.DeleteAnImage(new DeleteAnImageRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1ImageResponse2
+    // TODO: Handle 'response' of type Api1ImageResponseDeleteAnImage
 }
 catch (ApiException<DeleteAnImageError> ex)
 {
-    if (ex.Error.TryGetApi1Image404Error1(out var error))
+    if (ex.Error.TryGetApi1Image404ErrorDeleteAnImage(out var error))
     {
-        // TODO: Handle 'error' of type Api1Image404Error1
+        // TODO: Handle 'error' of type Api1Image404ErrorDeleteAnImage
     }
 }
 ```
@@ -2948,7 +2950,7 @@ catch (ApiException<DeleteAnImageError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1ImageResponse2](src/ActOn/Models/Api1ImageResponse2.cs)</code>
+**OnSuccess**: <code>[Api1ImageResponseDeleteAnImage](src/ActOn/Models/Api1ImageResponseDeleteAnImage.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteAnImageError](src/ActOn/Errors/DeleteAnImageError.cs)&gt;</code>
 
@@ -2961,7 +2963,7 @@ catch (ApiException<DeleteAnImageError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1ImageResponse1&gt; GetAnImage(GetAnImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1ImageResponseGetAnImage&gt; GetAnImage(GetAnImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -2985,7 +2987,7 @@ Get the image, specified by Act-On id, from the account. To obtain a list of all
 try
 {
     var response = await client.Image.GetAnImage(new GetAnImageRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1ImageResponse1
+    // TODO: Handle 'response' of type Api1ImageResponseGetAnImage
 }
 catch (ApiException<RawError> ex)
 {
@@ -3011,7 +3013,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1ImageResponse1](src/ActOn/Models/Api1ImageResponse1.cs)</code>
+**OnSuccess**: <code>[Api1ImageResponseGetAnImage](src/ActOn/Models/Api1ImageResponseGetAnImage.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -3144,7 +3146,7 @@ catch (ApiException<RawError> ex)
 > Source: [ListApi](src/ActOn/Api/ListApi.cs)
 
 <details>
-<summary><code>Task&lt;Api1ListRecordResponse4&gt; AddAContact(AddAContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1ListRecordResponseAddAContact&gt; AddAContact(AddAContactRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3168,7 +3170,7 @@ Add a contact record to the specified list.
 try
 {
     var response = await client.ListApi.AddAContact(new AddAContactRequest { Listid = "some example string" });
-    // TODO: Handle 'response' of type Api1ListRecordResponse4
+    // TODO: Handle 'response' of type Api1ListRecordResponseAddAContact
 }
 catch (ApiException<AddAContactError> ex)
 {
@@ -3197,7 +3199,7 @@ catch (ApiException<AddAContactError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1ListRecordResponse4](src/ActOn/Models/Api1ListRecordResponse4.cs)</code>
+**OnSuccess**: <code>[Api1ListRecordResponseAddAContact](src/ActOn/Models/Api1ListRecordResponseAddAContact.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[AddAContactError](src/ActOn/Errors/AddAContactError.cs)&gt;</code>
 
@@ -3210,7 +3212,7 @@ catch (ApiException<AddAContactError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; CreateANewList(CreateANewListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CreateANewList(CreateANewListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3234,7 +3236,7 @@ Create a new list in your account.
 try
 {
     var response = await client.ListApi.CreateANewList(new CreateANewListRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -3260,7 +3262,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -3305,9 +3307,9 @@ try
 }
 catch (ApiException<DeleteAContactError> ex)
 {
-    if (ex.Error.TryGetApi1ListRecord400Error1(out var error))
+    if (ex.Error.TryGetApi1ListRecord400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1ListRecord400Error1
+        // TODO: Handle 'error' of type Api1ListRecord400ErrorModel
     }
 }
 ```
@@ -3343,7 +3345,7 @@ catch (ApiException<DeleteAContactError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteAList(DeleteAListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteAList(DeleteAListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3367,7 +3369,7 @@ Delete the specified list from your account.
 try
 {
     var response = await client.ListApi.DeleteAList(new DeleteAListRequest { Listid = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -3393,7 +3395,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -3406,7 +3408,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1ListRecordResponse2&gt; DeleteRecordsFromAList(DeleteRecordsFromAListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1ListRecordResponseDeleteRecordsFromAList&gt; DeleteRecordsFromAList(DeleteRecordsFromAListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3433,7 +3435,7 @@ try
     {
         Listid = "some example string",
     });
-    // TODO: Handle 'response' of type Api1ListRecordResponse2
+    // TODO: Handle 'response' of type Api1ListRecordResponseDeleteRecordsFromAList
 }
 catch (ApiException<RawError> ex)
 {
@@ -3459,7 +3461,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1ListRecordResponse2](src/ActOn/Models/Api1ListRecordResponse2.cs)</code>
+**OnSuccess**: <code>[Api1ListRecordResponseDeleteRecordsFromAList](src/ActOn/Models/Api1ListRecordResponseDeleteRecordsFromAList.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -3535,7 +3537,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactFromListBasedOnCookieIdOrEMail(GetContactFromListBasedOnCookieIdOrEMailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactFromListBasedOnCookieIdOrEMail(GetContactFromListBasedOnCookieIdOrEMailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3560,13 +3562,13 @@ try
 {
     var response = await client.ListApi.GetContactFromListBasedOnCookieIdOrEMail(
         new GetContactFromListBasedOnCookieIdOrEMailRequest { Listid = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactFromListBasedOnCookieIdOrEMailError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -3589,7 +3591,7 @@ catch (ApiException<GetContactFromListBasedOnCookieIdOrEMailError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactFromListBasedOnCookieIdOrEMailError](src/ActOn/Errors/GetContactFromListBasedOnCookieIdOrEMailError.cs)&gt;</code>
 
@@ -3602,7 +3604,7 @@ catch (ApiException<GetContactFromListBasedOnCookieIdOrEMailError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactHistoryAndScore(GetContactHistoryAndScoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactHistoryAndScore(GetContactHistoryAndScoreRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3631,7 +3633,7 @@ try
         Listid = "some example string",
         Recordid = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -3657,7 +3659,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -3703,9 +3705,9 @@ try
 }
 catch (ApiException<GetContactRecordError> ex)
 {
-    if (ex.Error.TryGetApi1ListRecord400Error1(out var error))
+    if (ex.Error.TryGetApi1ListRecord400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1ListRecord400Error1
+        // TODO: Handle 'error' of type Api1ListRecord400ErrorModel
     }
 }
 ```
@@ -3741,7 +3743,7 @@ catch (ApiException<GetContactRecordError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactRecordIdBasedOnCookieValue(GetContactRecordIdBasedOnCookieValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactRecordIdBasedOnCookieValue(GetContactRecordIdBasedOnCookieValueRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3766,7 +3768,7 @@ try
 {
     var response = await client.ListApi.GetContactRecordIdBasedOnCookieValue(
         new GetContactRecordIdBasedOnCookieValueRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -3792,7 +3794,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -3805,7 +3807,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetHardBounceList(GetHardBounceListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetHardBounceList(GetHardBounceListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3829,7 +3831,7 @@ Get a list of hard bounces associated with the account.
 try
 {
     var response = await client.ListApi.GetHardBounceList(new GetHardBounceListRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -3855,7 +3857,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -3962,9 +3964,9 @@ try
 }
 catch (ApiException<GetListUploadStatusError> ex)
 {
-    if (ex.Error.TryGetApi1ListStatus400Error1(out var error))
+    if (ex.Error.TryGetApi1ListStatus400ErrorGetListUploadStatus(out var error))
     {
-        // TODO: Handle 'error' of type Api1ListStatus400Error1
+        // TODO: Handle 'error' of type Api1ListStatus400ErrorGetListUploadStatus
     }
 }
 ```
@@ -4000,7 +4002,7 @@ catch (ApiException<GetListUploadStatusError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetOptOutList(GetOptOutListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetOptOutList(GetOptOutListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4024,7 +4026,7 @@ Get a list of spam complaints from your account.
 try
 {
     var response = await client.ListApi.GetOptOutList(new GetOptOutListRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -4050,7 +4052,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -4090,9 +4092,9 @@ try
 }
 catch (ApiException<GetRejectedRecordsFromAnUploadError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -4128,7 +4130,7 @@ catch (ApiException<GetRejectedRecordsFromAnUploadError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetSpamComplaintList(GetSpamComplaintListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetSpamComplaintList(GetSpamComplaintListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4152,7 +4154,7 @@ Get a list of spam complaints from your account.
 try
 {
     var response = await client.ListApi.GetSpamComplaintList(new GetSpamComplaintListRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -4178,7 +4180,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -4191,7 +4193,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; RemoveOptOuts1(RemoveOptOuts1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; RemoveOptOuts1(RemoveOptOuts1Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4205,7 +4207,7 @@ catch (ApiException<RawError> ex)
 try
 {
     var response = await client.ListApi.RemoveOptOuts1(new RemoveOptOuts1Request());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -4231,7 +4233,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -4277,9 +4279,9 @@ try
 }
 catch (ApiException<UpdateAContactByRecordIdError> ex)
 {
-    if (ex.Error.TryGetApi1ListRecord400Error1(out var error))
+    if (ex.Error.TryGetApi1ListRecord400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1ListRecord400Error1
+        // TODO: Handle 'error' of type Api1ListRecord400ErrorModel
     }
 }
 ```
@@ -4315,7 +4317,7 @@ catch (ApiException<UpdateAContactByRecordIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateOptoutList(UpdateOptoutListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateOptoutList(UpdateOptoutListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4339,7 +4341,7 @@ Update or Merge to an existing optout list.
 try
 {
     var response = await client.ListApi.UpdateOptoutList(new UpdateOptoutListRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -4365,7 +4367,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -4378,7 +4380,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1ListResponse1&gt; UpdateOrMergeAList(UpdateOrMergeAListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1ListResponseUpdateOrMergeAList&gt; UpdateOrMergeAList(UpdateOrMergeAListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4405,13 +4407,13 @@ try
     {
         Listid = "some example string",
     });
-    // TODO: Handle 'response' of type Api1ListResponse1
+    // TODO: Handle 'response' of type Api1ListResponseUpdateOrMergeAList
 }
 catch (ApiException<UpdateOrMergeAListError> ex)
 {
-    if (ex.Error.TryGetApi1ListResponse2(out var error))
+    if (ex.Error.TryGetApi1ListResponseUpdateOrMergeAListOneOf(out var error))
     {
-        // TODO: Handle 'error' of type Api1ListResponse2
+        // TODO: Handle 'error' of type Api1ListResponseUpdateOrMergeAListOneOf
     }
 }
 ```
@@ -4434,7 +4436,7 @@ catch (ApiException<UpdateOrMergeAListError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1ListResponse1](src/ActOn/Models/Api1ListResponse1.cs)</code>
+**OnSuccess**: <code>[Api1ListResponseUpdateOrMergeAList](src/ActOn/Models/Api1ListResponseUpdateOrMergeAList.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateOrMergeAListError](src/ActOn/Errors/UpdateOrMergeAListError.cs)&gt;</code>
 
@@ -4447,7 +4449,7 @@ catch (ApiException<UpdateOrMergeAListError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpsertAContactRecordByEmail(UpsertAContactRecordByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpsertAContactRecordByEmail(UpsertAContactRecordByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4479,7 +4481,7 @@ try
     {
         Listid = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -4505,7 +4507,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -4522,7 +4524,7 @@ catch (ApiException<RawError> ex)
 > Source: [Logo](src/ActOn/Api/Logo.cs)
 
 <details>
-<summary><code>Task&lt;Api1LogoResponse1&gt; AddALogo(AddALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1LogoResponseWithStatus&gt; AddALogo(AddALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4546,13 +4548,13 @@ Add a logo image file or URL to your account.
 try
 {
     var response = await client.Logo.AddALogo(new AddALogoRequest());
-    // TODO: Handle 'response' of type Api1LogoResponse1
+    // TODO: Handle 'response' of type Api1LogoResponseWithStatus
 }
 catch (ApiException<AddALogoError> ex)
 {
-    if (ex.Error.TryGetApi1Logo400Error1(out var error))
+    if (ex.Error.TryGetApi1Logo400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1Logo400Error1
+        // TODO: Handle 'error' of type Api1Logo400ErrorModel
     }
 }
 ```
@@ -4575,7 +4577,7 @@ catch (ApiException<AddALogoError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1LogoResponse1](src/ActOn/Models/Api1LogoResponse1.cs)</code>
+**OnSuccess**: <code>[Api1LogoResponseWithStatus](src/ActOn/Models/Api1LogoResponseWithStatus.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[AddALogoError](src/ActOn/Errors/AddALogoError.cs)&gt;</code>
 
@@ -4588,7 +4590,7 @@ catch (ApiException<AddALogoError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1LogoResponse4&gt; DeleteALogo(DeleteALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1LogoResponseDeleteALogo&gt; DeleteALogo(DeleteALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4612,13 +4614,13 @@ Delete the specified logo from your account.
 try
 {
     var response = await client.Logo.DeleteALogo(new DeleteALogoRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1LogoResponse4
+    // TODO: Handle 'response' of type Api1LogoResponseDeleteALogo
 }
 catch (ApiException<DeleteALogoError> ex)
 {
-    if (ex.Error.TryGetApi1Logo404Error1(out var error))
+    if (ex.Error.TryGetApi1Logo404ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1Logo404Error1
+        // TODO: Handle 'error' of type Api1Logo404ErrorModel
     }
 }
 ```
@@ -4641,7 +4643,7 @@ catch (ApiException<DeleteALogoError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1LogoResponse4](src/ActOn/Models/Api1LogoResponse4.cs)</code>
+**OnSuccess**: <code>[Api1LogoResponseDeleteALogo](src/ActOn/Models/Api1LogoResponseDeleteALogo.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteALogoError](src/ActOn/Errors/DeleteALogoError.cs)&gt;</code>
 
@@ -4654,7 +4656,7 @@ catch (ApiException<DeleteALogoError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1LogoResponse2&gt; GetALogo(GetALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1LogoResponseGetALogo&gt; GetALogo(GetALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4678,13 +4680,13 @@ Gets the specified logo from your account.
 try
 {
     var response = await client.Logo.GetALogo(new GetALogoRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1LogoResponse2
+    // TODO: Handle 'response' of type Api1LogoResponseGetALogo
 }
 catch (ApiException<GetALogoError> ex)
 {
-    if (ex.Error.TryGetApi1Logo404Error1(out var error))
+    if (ex.Error.TryGetApi1Logo404ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1Logo404Error1
+        // TODO: Handle 'error' of type Api1Logo404ErrorModel
     }
 }
 ```
@@ -4707,7 +4709,7 @@ catch (ApiException<GetALogoError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1LogoResponse2](src/ActOn/Models/Api1LogoResponse2.cs)</code>
+**OnSuccess**: <code>[Api1LogoResponseGetALogo](src/ActOn/Models/Api1LogoResponseGetALogo.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetALogoError](src/ActOn/Errors/GetALogoError.cs)&gt;</code>
 
@@ -4773,7 +4775,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1LogoResponse1&gt; UpdateALogo(UpdateALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1LogoResponseWithStatus&gt; UpdateALogo(UpdateALogoRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4797,13 +4799,13 @@ Updates the information for an existing logo in your logo repository.
 try
 {
     var response = await client.Logo.UpdateALogo(new UpdateALogoRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1LogoResponse1
+    // TODO: Handle 'response' of type Api1LogoResponseWithStatus
 }
 catch (ApiException<UpdateALogoError> ex)
 {
-    if (ex.Error.TryGetApi1Logo400Error1(out var error))
+    if (ex.Error.TryGetApi1Logo400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1Logo400Error1
+        // TODO: Handle 'error' of type Api1Logo400ErrorModel
     }
 }
 ```
@@ -4826,7 +4828,7 @@ catch (ApiException<UpdateALogoError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1LogoResponse1](src/ActOn/Models/Api1LogoResponse1.cs)</code>
+**OnSuccess**: <code>[Api1LogoResponseWithStatus](src/ActOn/Models/Api1LogoResponseWithStatus.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateALogoError](src/ActOn/Errors/UpdateALogoError.cs)&gt;</code>
 
@@ -4843,7 +4845,7 @@ catch (ApiException<UpdateALogoError> ex)
 > Source: [Media](src/ActOn/Api/Media.cs)
 
 <details>
-<summary><code>Task&lt;Api1MediaResponse2&gt; AddAMediaFile(AddAMediaFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1MediaResponseWithStatus&gt; AddAMediaFile(AddAMediaFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4867,13 +4869,13 @@ Add a media file to your account.
 try
 {
     var response = await client.Media.AddAMediaFile(new AddAMediaFileRequest());
-    // TODO: Handle 'response' of type Api1MediaResponse2
+    // TODO: Handle 'response' of type Api1MediaResponseWithStatus
 }
 catch (ApiException<AddAMediaFileError> ex)
 {
-    if (ex.Error.TryGetApi1Media403Error1(out var error))
+    if (ex.Error.TryGetApi1Media403ErrorAddAMediaFile(out var error))
     {
-        // TODO: Handle 'error' of type Api1Media403Error1
+        // TODO: Handle 'error' of type Api1Media403ErrorAddAMediaFile
     }
 }
 ```
@@ -4896,7 +4898,7 @@ catch (ApiException<AddAMediaFileError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1MediaResponse2](src/ActOn/Models/Api1MediaResponse2.cs)</code>
+**OnSuccess**: <code>[Api1MediaResponseWithStatus](src/ActOn/Models/Api1MediaResponseWithStatus.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[AddAMediaFileError](src/ActOn/Errors/AddAMediaFileError.cs)&gt;</code>
 
@@ -4909,7 +4911,7 @@ catch (ApiException<AddAMediaFileError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1MediaResponse3&gt; DeleteAMediaObject(DeleteAMediaObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1MediaResponseDeleteAMediaObject&gt; DeleteAMediaObject(DeleteAMediaObjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -4933,13 +4935,13 @@ Delete a media file from your account.
 try
 {
     var response = await client.Media.DeleteAMediaObject(new DeleteAMediaObjectRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1MediaResponse3
+    // TODO: Handle 'response' of type Api1MediaResponseDeleteAMediaObject
 }
 catch (ApiException<DeleteAMediaObjectError> ex)
 {
-    if (ex.Error.TryGetApi1Media404Error1(out var error))
+    if (ex.Error.TryGetApi1Media404ErrorDeleteAMediaObject(out var error))
     {
-        // TODO: Handle 'error' of type Api1Media404Error1
+        // TODO: Handle 'error' of type Api1Media404ErrorDeleteAMediaObject
     }
 }
 ```
@@ -4962,7 +4964,7 @@ catch (ApiException<DeleteAMediaObjectError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1MediaResponse3](src/ActOn/Models/Api1MediaResponse3.cs)</code>
+**OnSuccess**: <code>[Api1MediaResponseDeleteAMediaObject](src/ActOn/Models/Api1MediaResponseDeleteAMediaObject.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteAMediaObjectError](src/ActOn/Errors/DeleteAMediaObjectError.cs)&gt;</code>
 
@@ -5006,9 +5008,9 @@ try
 }
 catch (ApiException<GetAMediaTimelineReportError> ex)
 {
-    if (ex.Error.TryGetApi1MediaReportTimeline400Error1(out var error))
+    if (ex.Error.TryGetApi1MediaReportTimeline400ErrorGetAMediaTimelineReport(out var error))
     {
-        // TODO: Handle 'error' of type Api1MediaReportTimeline400Error1
+        // TODO: Handle 'error' of type Api1MediaReportTimeline400ErrorGetAMediaTimelineReport
     }
 }
 ```
@@ -5075,9 +5077,9 @@ try
 }
 catch (ApiException<GetAMediaViewReportError> ex)
 {
-    if (ex.Error.TryGetApi1MediaReportViews400Error1(out var error))
+    if (ex.Error.TryGetApi1MediaReportViews400ErrorGetAMediaViewReport(out var error))
     {
-        // TODO: Handle 'error' of type Api1MediaReportViews400Error1
+        // TODO: Handle 'error' of type Api1MediaReportViews400ErrorGetAMediaViewReport
     }
 }
 ```
@@ -5113,7 +5115,7 @@ catch (ApiException<GetAMediaViewReportError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1MediaResponse1&gt; GetMediaFile(GetMediaFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1MediaResponseGetMediaFile&gt; GetMediaFile(GetMediaFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5137,7 +5139,7 @@ Gets a path to the specified media file that was previously added to your accoun
 try
 {
     var response = await client.Media.GetMediaFile(new GetMediaFileRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1MediaResponse1
+    // TODO: Handle 'response' of type Api1MediaResponseGetMediaFile
 }
 catch (ApiException<RawError> ex)
 {
@@ -5163,7 +5165,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1MediaResponse1](src/ActOn/Models/Api1MediaResponse1.cs)</code>
+**OnSuccess**: <code>[Api1MediaResponseGetMediaFile](src/ActOn/Models/Api1MediaResponseGetMediaFile.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -5229,7 +5231,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetMediaMessageReport(GetMediaMessageReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetMediaMessageReport(GetMediaMessageReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5256,7 +5258,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -5282,7 +5284,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -5323,9 +5325,9 @@ try
 }
 catch (ApiException<GetMediaReportError> ex)
 {
-    if (ex.Error.TryGetApi1MediaReport400Error1(out var error))
+    if (ex.Error.TryGetApi1MediaReport400ErrorGetMediaReport(out var error))
     {
-        // TODO: Handle 'error' of type Api1MediaReport400Error1
+        // TODO: Handle 'error' of type Api1MediaReport400ErrorGetMediaReport
     }
 }
 ```
@@ -5361,7 +5363,7 @@ catch (ApiException<GetMediaReportError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1MediaResponse2&gt; UpdateMediaFile(UpdateMediaFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1MediaResponseWithStatus&gt; UpdateMediaFile(UpdateMediaFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5385,13 +5387,13 @@ Update/replace an existing media file in your account.
 try
 {
     var response = await client.Media.UpdateMediaFile(new UpdateMediaFileRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type Api1MediaResponse2
+    // TODO: Handle 'response' of type Api1MediaResponseWithStatus
 }
 catch (ApiException<UpdateMediaFileError> ex)
 {
-    if (ex.Error.TryGetApi1Media400Error1(out var error))
+    if (ex.Error.TryGetApi1Media400ErrorUpdateMediaFile(out var error))
     {
-        // TODO: Handle 'error' of type Api1Media400Error1
+        // TODO: Handle 'error' of type Api1Media400ErrorUpdateMediaFile
     }
 }
 ```
@@ -5414,7 +5416,7 @@ catch (ApiException<UpdateMediaFileError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1MediaResponse2](src/ActOn/Models/Api1MediaResponse2.cs)</code>
+**OnSuccess**: <code>[Api1MediaResponseWithStatus](src/ActOn/Models/Api1MediaResponseWithStatus.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateMediaFileError](src/ActOn/Errors/UpdateMediaFileError.cs)&gt;</code>
 
@@ -5460,9 +5462,9 @@ try
 }
 catch (ApiException<AddAMediaLinkError> ex)
 {
-    if (ex.Error.TryGetApi1Medialink400Error1(out var error))
+    if (ex.Error.TryGetApi1Medialink400ErrorAddAMediaLink(out var error))
     {
-        // TODO: Handle 'error' of type Api1Medialink400Error1
+        // TODO: Handle 'error' of type Api1Medialink400ErrorAddAMediaLink
     }
 }
 ```
@@ -5502,7 +5504,7 @@ catch (ApiException<AddAMediaLinkError> ex)
 > Source: [Message](src/ActOn/Api/Message.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; AddNewTemplateOrDraftMessage(AddNewTemplateOrDraftMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; AddNewTemplateOrDraftMessage(AddNewTemplateOrDraftMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5526,7 +5528,7 @@ Add a draft message or template message to your account.
 try
 {
     var response = await client.Message.AddNewTemplateOrDraftMessage(new AddNewTemplateOrDraftMessageRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -5552,7 +5554,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -5565,7 +5567,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteAMessage(DeleteAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteAMessage(DeleteAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5589,7 +5591,7 @@ Delete a specified message or template.
 try
 {
     var response = await client.Message.DeleteAMessage(new DeleteAMessageRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -5615,7 +5617,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -5628,7 +5630,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetMessageHtmlContents(GetMessageHtmlContentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetMessageHtmlContents(GetMessageHtmlContentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5656,7 +5658,7 @@ try
         Id = "some example string",
         Recid = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -5682,7 +5684,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -5786,9 +5788,9 @@ try
 }
 catch (ApiException<GetMessageReportError> ex)
 {
-    if (ex.Error.TryGetApi1MessageReport400Error1(out var error))
+    if (ex.Error.TryGetApi1MessageReport400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1MessageReport400Error1
+        // TODO: Handle 'error' of type Api1MessageReport400ErrorModel
     }
 }
 ```
@@ -5852,9 +5854,9 @@ try
 }
 catch (ApiException<GetMessageReportByTimePeriodError> ex)
 {
-    if (ex.Error.TryGetApi1MessageReport400Error1(out var error))
+    if (ex.Error.TryGetApi1MessageReport400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1MessageReport400Error1
+        // TODO: Handle 'error' of type Api1MessageReport400ErrorModel
     }
 }
 ```
@@ -5890,7 +5892,7 @@ catch (ApiException<GetMessageReportByTimePeriodError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;Api1MessageReportResponse1&gt; GetMessageReportDrilldown(GetMessageReportDrilldownRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;Api1MessageReportResponseGetMessageReportDrilldown&gt; GetMessageReportDrilldown(GetMessageReportDrilldownRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5918,13 +5920,13 @@ try
         Id = "some example string",
         Drilldown = "some example string",
     });
-    // TODO: Handle 'response' of type Api1MessageReportResponse1
+    // TODO: Handle 'response' of type Api1MessageReportResponseGetMessageReportDrilldown
 }
 catch (ApiException<GetMessageReportDrilldownError> ex)
 {
-    if (ex.Error.TryGetApi1MessageReport400Error1(out var error))
+    if (ex.Error.TryGetApi1MessageReport400ErrorModel(out var error))
     {
-        // TODO: Handle 'error' of type Api1MessageReport400Error1
+        // TODO: Handle 'error' of type Api1MessageReport400ErrorModel
     }
 }
 ```
@@ -5947,7 +5949,7 @@ catch (ApiException<GetMessageReportDrilldownError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[Api1MessageReportResponse1](src/ActOn/Models/Api1MessageReportResponse1.cs)</code>
+**OnSuccess**: <code>[Api1MessageReportResponseGetMessageReportDrilldown](src/ActOn/Models/Api1MessageReportResponseGetMessageReportDrilldown.cs)</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetMessageReportDrilldownError](src/ActOn/Errors/GetMessageReportDrilldownError.cs)&gt;</code>
 
@@ -5960,7 +5962,7 @@ catch (ApiException<GetMessageReportDrilldownError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; ResendAMessage(ResendAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; ResendAMessage(ResendAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5984,7 +5986,7 @@ Update/resend the specified message.
 try
 {
     var response = await client.Message.ResendAMessage(new ResendAMessageRequest { Msgid = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6010,7 +6012,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6023,7 +6025,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SendAMessage(SendAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SendAMessage(SendAMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6047,13 +6049,13 @@ Send the specified message with a simple HTTP POST to the Email Campaign API.
 try
 {
     var response = await client.Message.SendAMessage(new SendAMessageRequest { Msgid = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<SendAMessageError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -6076,7 +6078,7 @@ catch (ApiException<SendAMessageError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[SendAMessageError](src/ActOn/Errors/SendAMessageError.cs)&gt;</code>
 
@@ -6089,7 +6091,7 @@ catch (ApiException<SendAMessageError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateTemplateOrDraftMessage(UpdateTemplateOrDraftMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateTemplateOrDraftMessage(UpdateTemplateOrDraftMessageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6116,7 +6118,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6142,7 +6144,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6159,7 +6161,7 @@ catch (ApiException<RawError> ex)
 > Source: [Page](src/ActOn/Api/Page.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteLandingPage(DeleteLandingPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteLandingPage(DeleteLandingPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6183,7 +6185,7 @@ Delete a page
 try
 {
     var response = await client.Page.DeleteLandingPage(new DeleteLandingPageRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6209,7 +6211,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6222,7 +6224,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetLandingPage(GetLandingPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetLandingPage(GetLandingPageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6236,7 +6238,7 @@ catch (ApiException<RawError> ex)
 try
 {
     var response = await client.Page.GetLandingPage(new GetLandingPageRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6262,7 +6264,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6359,9 +6361,9 @@ try
 }
 catch (ApiException<GetLandingPageReportError> ex)
 {
-    if (ex.Error.TryGetApi1PageReport400Error1(out var error))
+    if (ex.Error.TryGetApi1PageReport400ErrorGetLandingPageReport(out var error))
     {
-        // TODO: Handle 'error' of type Api1PageReport400Error1
+        // TODO: Handle 'error' of type Api1PageReport400ErrorGetLandingPageReport
     }
 }
 ```
@@ -6397,7 +6399,7 @@ catch (ApiException<GetLandingPageReportError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetLandingPageUrls(GetLandingPageUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetLandingPageUrls(GetLandingPageUrlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6421,7 +6423,7 @@ Get the URLs for the specified promotional page.
 try
 {
     var response = await client.Page.GetLandingPageUrls(new GetLandingPageUrlsRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6447,7 +6449,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6464,7 +6466,7 @@ catch (ApiException<RawError> ex)
 > Source: [Program](src/ActOn/Api/Program.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GetListOfPrograms(GetListOfProgramsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetListOfPrograms(GetListOfProgramsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6488,7 +6490,7 @@ Get a list of all programs of a specified type.
 try
 {
     var response = await client.Program.GetListOfPrograms(new GetListOfProgramsRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6514,7 +6516,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6531,7 +6533,7 @@ catch (ApiException<RawError> ex)
 > Source: [Seokeywords](src/ActOn/Api/Seokeywords.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GetSeoKeywords(GetSeoKeywordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetSeoKeywords(GetSeoKeywordsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6555,7 +6557,7 @@ Fetch the SEO keywords defined in your account.
 try
 {
     var response = await client.Seokeywords.GetSeoKeywords(new GetSeoKeywordsRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6581,7 +6583,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6598,7 +6600,7 @@ catch (ApiException<RawError> ex)
 > Source: [Seoreport](src/ActOn/Api/Seoreport.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; GetANewSeoReport(GetANewSeoReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetANewSeoReport(GetANewSeoReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6622,7 +6624,7 @@ Run an SEO report on a website that you specify.
 try
 {
     var response = await client.Seoreport.GetANewSeoReport(new GetANewSeoReportRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6648,7 +6650,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6717,7 +6719,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetSubscriptionOptOutsByCategory(GetSubscriptionOptOutsByCategoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetSubscriptionOptOutsByCategory(GetSubscriptionOptOutsByCategoryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6742,7 +6744,7 @@ try
 {
     var response = await client.Subscription.GetSubscriptionOptOutsByCategory(
         new GetSubscriptionOptOutsByCategoryRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6768,7 +6770,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6781,7 +6783,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; SetMultipleSubscriptionsByEmailAddress(SetMultipleSubscriptionsByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; SetMultipleSubscriptionsByEmailAddress(SetMultipleSubscriptionsByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6806,7 +6808,7 @@ try
 {
     var response = await client.Subscription.SetMultipleSubscriptionsByEmailAddress(
         new SetMultipleSubscriptionsByEmailAddressRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6832,7 +6834,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6845,7 +6847,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateSubscriptionByEmail(UpdateSubscriptionByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateSubscriptionByEmail(UpdateSubscriptionByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6869,7 +6871,7 @@ Add/remove individual records from a subscription category by email address.
 try
 {
     var response = await client.Subscription.UpdateSubscriptionByEmail(new UpdateSubscriptionByEmailRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -6895,7 +6897,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -6946,9 +6948,9 @@ try
 }
 catch (ApiException<GrantTypePasswordError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -6984,7 +6986,7 @@ catch (ApiException<GrantTypePasswordError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GrantTypePasswordScott(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GrantTypePasswordScott(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6998,13 +7000,13 @@ catch (ApiException<GrantTypePasswordError> ex)
 try
 {
     var response = await client.Token.GrantTypePasswordScott();
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GrantTypePasswordScottError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7017,7 +7019,7 @@ catch (ApiException<GrantTypePasswordScottError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GrantTypePasswordScottError](src/ActOn/Errors/GrantTypePasswordScottError.cs)&gt;</code>
 
@@ -7034,7 +7036,7 @@ catch (ApiException<GrantTypePasswordScottError> ex)
 > Source: [Ucl](src/ActOn/Api/Ucl.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; AddASingleContactToTheActOnContactsList(AddASingleContactToTheActOnContactsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; AddASingleContactToTheActOnContactsList(AddASingleContactToTheActOnContactsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7053,13 +7055,13 @@ try
             AccountId = "some example string",
             CreateContactMethod = CreateContactMethod.Email,
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<AddASingleContactToTheActOnContactsListError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7082,7 +7084,7 @@ catch (ApiException<AddASingleContactToTheActOnContactsListError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[AddASingleContactToTheActOnContactsListError](src/ActOn/Errors/AddASingleContactToTheActOnContactsListError.cs)&gt;</code>
 
@@ -7095,7 +7097,7 @@ catch (ApiException<AddASingleContactToTheActOnContactsListError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; AddContactsToADirectSelectSegment(AddContactsToADirectSelectSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; AddContactsToADirectSelectSegment(AddContactsToADirectSelectSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7113,13 +7115,13 @@ try
         AccountId = "some example string",
         SegmentId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<AddContactsToADirectSelectSegmentError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7142,7 +7144,7 @@ catch (ApiException<AddContactsToADirectSelectSegmentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[AddContactsToADirectSelectSegmentError](src/ActOn/Errors/AddContactsToADirectSelectSegmentError.cs)&gt;</code>
 
@@ -7155,7 +7157,7 @@ catch (ApiException<AddContactsToADirectSelectSegmentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; AddContactsToADirectSelectSegmentByExternalId(AddContactsToADirectSelectSegmentByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; AddContactsToADirectSelectSegmentByExternalId(AddContactsToADirectSelectSegmentByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7174,13 +7176,13 @@ try
             AccountId = "some example string",
             SegmentId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<AddContactsToADirectSelectSegmentByExternalIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7203,7 +7205,7 @@ catch (ApiException<AddContactsToADirectSelectSegmentByExternalIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[AddContactsToADirectSelectSegmentByExternalIdError](src/ActOn/Errors/AddContactsToADirectSelectSegmentByExternalIdError.cs)&gt;</code>
 
@@ -7238,9 +7240,9 @@ try
 }
 catch (ApiException<AddFieldError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7296,16 +7298,16 @@ try
         {
             Name = "DS Segment Name",
             ParentId = "l-unified-contacts",
-            Type = Type2.DirectSelect,
+            Type = TypeUclV2SegmentRequest.DirectSelect,
         },
     });
     // TODO: Handle 'response' of type UclV2SegmentResponse
 }
 catch (ApiException<CreateASegmentError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7359,9 +7361,9 @@ try
 }
 catch (ApiException<CreateAnImportDefinitionError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7397,7 +7399,7 @@ catch (ApiException<CreateAnImportDefinitionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteContactInTheActOnContactsListByEmailAddress(DeleteContactInTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteContactInTheActOnContactsListByEmailAddress(DeleteContactInTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7416,13 +7418,13 @@ try
             AccountId = "some example string",
             EmailAddress = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteContactInTheActOnContactsListByEmailAddressError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7445,7 +7447,7 @@ catch (ApiException<DeleteContactInTheActOnContactsListByEmailAddressError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteContactInTheActOnContactsListByEmailAddressError](src/ActOn/Errors/DeleteContactInTheActOnContactsListByEmailAddressError.cs)&gt;</code>
 
@@ -7482,9 +7484,9 @@ try
 }
 catch (ApiException<DeleteContactInTheActOnContactsListByExternalidAndObjectTypeError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7520,7 +7522,7 @@ catch (ApiException<DeleteContactInTheActOnContactsListByExternalidAndObjectType
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteContactsInTheActOnContactsListByEmails(DeleteContactsInTheActOnContactsListByEmailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteContactsInTheActOnContactsListByEmails(DeleteContactsInTheActOnContactsListByEmailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7535,13 +7537,13 @@ try
 {
     var response = await client.Ucl.DeleteContactsInTheActOnContactsListByEmails(
         new DeleteContactsInTheActOnContactsListByEmailsRequest { AccountId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteContactsInTheActOnContactsListByEmailsError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7564,7 +7566,7 @@ catch (ApiException<DeleteContactsInTheActOnContactsListByEmailsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteContactsInTheActOnContactsListByEmailsError](src/ActOn/Errors/DeleteContactsInTheActOnContactsListByEmailsError.cs)&gt;</code>
 
@@ -7577,7 +7579,7 @@ catch (ApiException<DeleteContactsInTheActOnContactsListByEmailsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteContactsInTheActOnContactsListByIds(DeleteContactsInTheActOnContactsListByIdsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteContactsInTheActOnContactsListByIds(DeleteContactsInTheActOnContactsListByIdsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7592,13 +7594,13 @@ try
 {
     var response = await client.Ucl.DeleteContactsInTheActOnContactsListByIds(
         new DeleteContactsInTheActOnContactsListByIdsRequest { AccountId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteContactsInTheActOnContactsListByIdsError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7621,7 +7623,7 @@ catch (ApiException<DeleteContactsInTheActOnContactsListByIdsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteContactsInTheActOnContactsListByIdsError](src/ActOn/Errors/DeleteContactsInTheActOnContactsListByIdsError.cs)&gt;</code>
 
@@ -7634,7 +7636,7 @@ catch (ApiException<DeleteContactsInTheActOnContactsListByIdsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteField(DeleteFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteField(DeleteFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7652,13 +7654,13 @@ try
         AccountId = "some example string",
         FieldId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteFieldError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7681,7 +7683,7 @@ catch (ApiException<DeleteFieldError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteFieldError](src/ActOn/Errors/DeleteFieldError.cs)&gt;</code>
 
@@ -7694,7 +7696,7 @@ catch (ApiException<DeleteFieldError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteImportDefinitionById(DeleteImportDefinitionByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteImportDefinitionById(DeleteImportDefinitionByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7712,13 +7714,13 @@ try
         AccountId = "some example string",
         ImportDefinitionId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteImportDefinitionByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7741,7 +7743,7 @@ catch (ApiException<DeleteImportDefinitionByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteImportDefinitionByIdError](src/ActOn/Errors/DeleteImportDefinitionByIdError.cs)&gt;</code>
 
@@ -7754,7 +7756,7 @@ catch (ApiException<DeleteImportDefinitionByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteSegment(DeleteSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteSegment(DeleteSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7772,13 +7774,13 @@ try
         AccountId = "some example string",
         SegmentId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<DeleteSegmentError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7801,7 +7803,7 @@ catch (ApiException<DeleteSegmentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[DeleteSegmentError](src/ActOn/Errors/DeleteSegmentError.cs)&gt;</code>
 
@@ -7814,7 +7816,7 @@ catch (ApiException<DeleteSegmentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAllScoresForAContactByEmailAddress(GetAllScoresForAContactByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAllScoresForAContactByEmailAddress(GetAllScoresForAContactByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7833,13 +7835,13 @@ try
             AccountId = "some example string",
             EmailAddress = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetAllScoresForAContactByEmailAddressError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7862,7 +7864,7 @@ catch (ApiException<GetAllScoresForAContactByEmailAddressError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetAllScoresForAContactByEmailAddressError](src/ActOn/Errors/GetAllScoresForAContactByEmailAddressError.cs)&gt;</code>
 
@@ -7875,7 +7877,7 @@ catch (ApiException<GetAllScoresForAContactByEmailAddressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAllScoresForAContactByExternalidAndObjectType(GetAllScoresForAContactByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAllScoresForAContactByExternalidAndObjectType(GetAllScoresForAContactByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7895,13 +7897,13 @@ try
             ExternalId = "some example string",
             ObjectType = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetAllScoresForAContactByExternalidAndObjectTypeError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7924,7 +7926,7 @@ catch (ApiException<GetAllScoresForAContactByExternalidAndObjectTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetAllScoresForAContactByExternalidAndObjectTypeError](src/ActOn/Errors/GetAllScoresForAContactByExternalidAndObjectTypeError.cs)&gt;</code>
 
@@ -7937,7 +7939,7 @@ catch (ApiException<GetAllScoresForAContactByExternalidAndObjectTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAllScoresForAContactById(GetAllScoresForAContactByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAllScoresForAContactById(GetAllScoresForAContactByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -7955,13 +7957,13 @@ try
         AccountId = "some example string",
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetAllScoresForAContactByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -7984,7 +7986,7 @@ catch (ApiException<GetAllScoresForAContactByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetAllScoresForAContactByIdError](src/ActOn/Errors/GetAllScoresForAContactByIdError.cs)&gt;</code>
 
@@ -7997,7 +7999,7 @@ catch (ApiException<GetAllScoresForAContactByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAllSegmentsThatTheContactBelongByEmailAddress(GetAllSegmentsThatTheContactBelongByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAllSegmentsThatTheContactBelongByEmailAddress(GetAllSegmentsThatTheContactBelongByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8016,13 +8018,13 @@ try
             AccountId = "some example string",
             EmailAddress = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetAllSegmentsThatTheContactBelongByEmailAddressError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8045,7 +8047,7 @@ catch (ApiException<GetAllSegmentsThatTheContactBelongByEmailAddressError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetAllSegmentsThatTheContactBelongByEmailAddressError](src/ActOn/Errors/GetAllSegmentsThatTheContactBelongByEmailAddressError.cs)&gt;</code>
 
@@ -8058,7 +8060,7 @@ catch (ApiException<GetAllSegmentsThatTheContactBelongByEmailAddressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAllSegmentsThatTheContactBelongByExternalidAndObjectType(GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAllSegmentsThatTheContactBelongByExternalidAndObjectType(GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8078,13 +8080,13 @@ try
             ExternalId = "some example string",
             ObjectType = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8107,7 +8109,7 @@ catch (ApiException<GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeE
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeError](src/ActOn/Errors/GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeError.cs)&gt;</code>
 
@@ -8120,7 +8122,7 @@ catch (ApiException<GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeE
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetAllSegmentsThatTheContactBelongById(GetAllSegmentsThatTheContactBelongByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetAllSegmentsThatTheContactBelongById(GetAllSegmentsThatTheContactBelongByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8139,13 +8141,13 @@ try
             AccountId = "some example string",
             Id = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetAllSegmentsThatTheContactBelongByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8168,7 +8170,7 @@ catch (ApiException<GetAllSegmentsThatTheContactBelongByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetAllSegmentsThatTheContactBelongByIdError](src/ActOn/Errors/GetAllSegmentsThatTheContactBelongByIdError.cs)&gt;</code>
 
@@ -8181,7 +8183,7 @@ catch (ApiException<GetAllSegmentsThatTheContactBelongByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactHistoryByEmailAddress(GetContactHistoryByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactHistoryByEmailAddress(GetContactHistoryByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8199,13 +8201,13 @@ try
         AccountId = "some example string",
         EmailAddress = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactHistoryByEmailAddressError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8228,7 +8230,7 @@ catch (ApiException<GetContactHistoryByEmailAddressError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactHistoryByEmailAddressError](src/ActOn/Errors/GetContactHistoryByEmailAddressError.cs)&gt;</code>
 
@@ -8241,7 +8243,7 @@ catch (ApiException<GetContactHistoryByEmailAddressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactHistoryByExternalidAndObjectType(GetContactHistoryByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactHistoryByExternalidAndObjectType(GetContactHistoryByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8261,13 +8263,13 @@ try
             ExternalId = "some example string",
             ObjectType = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactHistoryByExternalidAndObjectTypeError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8290,7 +8292,7 @@ catch (ApiException<GetContactHistoryByExternalidAndObjectTypeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactHistoryByExternalidAndObjectTypeError](src/ActOn/Errors/GetContactHistoryByExternalidAndObjectTypeError.cs)&gt;</code>
 
@@ -8303,7 +8305,7 @@ catch (ApiException<GetContactHistoryByExternalidAndObjectTypeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactHistoryById(GetContactHistoryByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactHistoryById(GetContactHistoryByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8321,13 +8323,13 @@ try
         AccountId = "some example string",
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactHistoryByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8350,7 +8352,7 @@ catch (ApiException<GetContactHistoryByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactHistoryByIdError](src/ActOn/Errors/GetContactHistoryByIdError.cs)&gt;</code>
 
@@ -8363,7 +8365,7 @@ catch (ApiException<GetContactHistoryByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactInTheActOnContactsListByCookieId(GetContactInTheActOnContactsListByCookieIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactInTheActOnContactsListByCookieId(GetContactInTheActOnContactsListByCookieIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8382,13 +8384,13 @@ try
             AccountId = "some example string",
             CookieId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactInTheActOnContactsListByCookieIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8411,7 +8413,7 @@ catch (ApiException<GetContactInTheActOnContactsListByCookieIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactInTheActOnContactsListByCookieIdError](src/ActOn/Errors/GetContactInTheActOnContactsListByCookieIdError.cs)&gt;</code>
 
@@ -8424,7 +8426,7 @@ catch (ApiException<GetContactInTheActOnContactsListByCookieIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactInTheActOnContactsListByExternalidAndObjectType(GetContactInTheActOnContactsListByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactInTheActOnContactsListByExternalidAndObjectType(GetContactInTheActOnContactsListByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8444,13 +8446,13 @@ try
             ExternalId = "some example string",
             ObjectType = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactInTheActOnContactsListByExternalidAndObjectTypeError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8473,7 +8475,7 @@ catch (ApiException<GetContactInTheActOnContactsListByExternalidAndObjectTypeErr
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactInTheActOnContactsListByExternalidAndObjectTypeError](src/ActOn/Errors/GetContactInTheActOnContactsListByExternalidAndObjectTypeError.cs)&gt;</code>
 
@@ -8486,7 +8488,7 @@ catch (ApiException<GetContactInTheActOnContactsListByExternalidAndObjectTypeErr
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactInTheActOnContactsListById(GetContactInTheActOnContactsListByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactInTheActOnContactsListById(GetContactInTheActOnContactsListByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8504,13 +8506,13 @@ try
         AccountId = "some example string",
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactInTheActOnContactsListByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8533,7 +8535,7 @@ catch (ApiException<GetContactInTheActOnContactsListByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactInTheActOnContactsListByIdError](src/ActOn/Errors/GetContactInTheActOnContactsListByIdError.cs)&gt;</code>
 
@@ -8546,7 +8548,7 @@ catch (ApiException<GetContactInTheActOnContactsListByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactsFromASegment(GetContactsFromASegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactsFromASegment(GetContactsFromASegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8564,13 +8566,13 @@ try
         AccountId = "some example string",
         SegmentId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactsFromASegmentError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8593,7 +8595,7 @@ catch (ApiException<GetContactsFromASegmentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactsFromASegmentError](src/ActOn/Errors/GetContactsFromASegmentError.cs)&gt;</code>
 
@@ -8606,7 +8608,7 @@ catch (ApiException<GetContactsFromASegmentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactsFromTheActOnContactsList(GetContactsFromTheActOnContactsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactsFromTheActOnContactsList(GetContactsFromTheActOnContactsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8623,13 +8625,13 @@ try
     {
         AccountId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactsFromTheActOnContactsListError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8652,7 +8654,7 @@ catch (ApiException<GetContactsFromTheActOnContactsListError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactsFromTheActOnContactsListError](src/ActOn/Errors/GetContactsFromTheActOnContactsListError.cs)&gt;</code>
 
@@ -8665,7 +8667,7 @@ catch (ApiException<GetContactsFromTheActOnContactsListError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactsFromTheActOnContactsListByEmailAddress(GetContactsFromTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactsFromTheActOnContactsListByEmailAddress(GetContactsFromTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8684,13 +8686,13 @@ try
             AccountId = "some example string",
             EmailAddress = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactsFromTheActOnContactsListByEmailAddressError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8713,7 +8715,7 @@ catch (ApiException<GetContactsFromTheActOnContactsListByEmailAddressError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactsFromTheActOnContactsListByEmailAddressError](src/ActOn/Errors/GetContactsFromTheActOnContactsListByEmailAddressError.cs)&gt;</code>
 
@@ -8726,7 +8728,7 @@ catch (ApiException<GetContactsFromTheActOnContactsListByEmailAddressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturned(GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturned(GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8744,13 +8746,13 @@ try
         {
             AccountId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8773,7 +8775,7 @@ catch (ApiException<GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeRe
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedError](src/ActOn/Errors/GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedError.cs)&gt;</code>
 
@@ -8786,7 +8788,7 @@ catch (ApiException<GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeRe
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetImportDefinitionById(GetImportDefinitionByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetImportDefinitionById(GetImportDefinitionByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8804,13 +8806,13 @@ try
         AccountId = "some example string",
         ImportDefinitionId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetImportDefinitionByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8833,7 +8835,7 @@ catch (ApiException<GetImportDefinitionByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetImportDefinitionByIdError](src/ActOn/Errors/GetImportDefinitionByIdError.cs)&gt;</code>
 
@@ -8846,7 +8848,7 @@ catch (ApiException<GetImportDefinitionByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetImportDefinitions(GetImportDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetImportDefinitions(GetImportDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8863,13 +8865,13 @@ try
     {
         AccountId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetImportDefinitionsError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8892,7 +8894,7 @@ catch (ApiException<GetImportDefinitionsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetImportDefinitionsError](src/ActOn/Errors/GetImportDefinitionsError.cs)&gt;</code>
 
@@ -8927,9 +8929,9 @@ try
 }
 catch (ApiException<GetImportStatusError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -8965,7 +8967,7 @@ catch (ApiException<GetImportStatusError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetSchema(GetSchemaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetSchema(GetSchemaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -8979,13 +8981,13 @@ catch (ApiException<GetImportStatusError> ex)
 try
 {
     var response = await client.Ucl.GetSchema(new GetSchemaOperationRequest { AccountId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetSchemaApiError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9008,7 +9010,7 @@ catch (ApiException<GetSchemaApiError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetSchemaApiError](src/ActOn/Errors/GetSchemaApiError.cs)&gt;</code>
 
@@ -9021,7 +9023,7 @@ catch (ApiException<GetSchemaApiError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetSegmentById(GetSegmentByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetSegmentById(GetSegmentByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9039,13 +9041,13 @@ try
         AccountId = "some example string",
         SegmentId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetSegmentByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9068,7 +9070,7 @@ catch (ApiException<GetSegmentByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetSegmentByIdError](src/ActOn/Errors/GetSegmentByIdError.cs)&gt;</code>
 
@@ -9081,7 +9083,7 @@ catch (ApiException<GetSegmentByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; GetSegments(GetSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; GetSegments(GetSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9095,13 +9097,13 @@ catch (ApiException<GetSegmentByIdError> ex)
 try
 {
     var response = await client.Ucl.GetSegments(new GetSegmentsRequest { AccountId = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<GetSegmentsError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9124,7 +9126,7 @@ catch (ApiException<GetSegmentsError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[GetSegmentsError](src/ActOn/Errors/GetSegmentsError.cs)&gt;</code>
 
@@ -9155,9 +9157,9 @@ try
 }
 catch (ApiException<ImportContactsError> ex)
 {
-    if (ex.Error.TryGetUclV2ImportContacts400Error1(out var error))
+    if (ex.Error.TryGetUclV2ImportContacts400ErrorImportContacts(out var error))
     {
-        // TODO: Handle 'error' of type UclV2ImportContacts400Error1
+        // TODO: Handle 'error' of type UclV2ImportContacts400ErrorImportContacts
     }
 }
 ```
@@ -9193,7 +9195,7 @@ catch (ApiException<ImportContactsError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; RemoveContactsFromDirectSelectSegment(RemoveContactsFromDirectSelectSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; RemoveContactsFromDirectSelectSegment(RemoveContactsFromDirectSelectSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9212,13 +9214,13 @@ try
             AccountId = "some example string",
             SegmentId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RemoveContactsFromDirectSelectSegmentError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9241,7 +9243,7 @@ catch (ApiException<RemoveContactsFromDirectSelectSegmentError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RemoveContactsFromDirectSelectSegmentError](src/ActOn/Errors/RemoveContactsFromDirectSelectSegmentError.cs)&gt;</code>
 
@@ -9254,7 +9256,7 @@ catch (ApiException<RemoveContactsFromDirectSelectSegmentError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; RemoveContactsFromDirectSelectSegmentByEmail(RemoveContactsFromDirectSelectSegmentByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; RemoveContactsFromDirectSelectSegmentByEmail(RemoveContactsFromDirectSelectSegmentByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9273,15 +9275,15 @@ try
             AccountId = "some example string",
             SegmentId = "some example string",
             Email = "some example string",
-            Policy = "some example string",
+            Policy = "OLDEST_CONTACT",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RemoveContactsFromDirectSelectSegmentByEmailError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9304,7 +9306,7 @@ catch (ApiException<RemoveContactsFromDirectSelectSegmentByEmailError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RemoveContactsFromDirectSelectSegmentByEmailError](src/ActOn/Errors/RemoveContactsFromDirectSelectSegmentByEmailError.cs)&gt;</code>
 
@@ -9317,7 +9319,7 @@ catch (ApiException<RemoveContactsFromDirectSelectSegmentByEmailError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; RemoveContactsFromDirectSelectSegmentByExternalId(RemoveContactsFromDirectSelectSegmentByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; RemoveContactsFromDirectSelectSegmentByExternalId(RemoveContactsFromDirectSelectSegmentByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9336,13 +9338,13 @@ try
             AccountId = "some example string",
             SegmentId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RemoveContactsFromDirectSelectSegmentByExternalIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9365,7 +9367,7 @@ catch (ApiException<RemoveContactsFromDirectSelectSegmentByExternalIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RemoveContactsFromDirectSelectSegmentByExternalIdError](src/ActOn/Errors/RemoveContactsFromDirectSelectSegmentByExternalIdError.cs)&gt;</code>
 
@@ -9444,7 +9446,7 @@ catch (ApiException<TestApiError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateAnImportDefinition(UpdateAnImportDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateAnImportDefinition(UpdateAnImportDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9462,13 +9464,13 @@ try
         AccountId = 1,
         ImportDefinitionId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateAnImportDefinitionError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9491,7 +9493,7 @@ catch (ApiException<UpdateAnImportDefinitionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateAnImportDefinitionError](src/ActOn/Errors/UpdateAnImportDefinitionError.cs)&gt;</code>
 
@@ -9504,7 +9506,7 @@ catch (ApiException<UpdateAnImportDefinitionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatch(UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatch(UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9524,13 +9526,13 @@ try
             ExternalId = "some example string",
             ObjectType = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9553,7 +9555,7 @@ catch (ApiException<UpdateContactInTheActOnContactsListByExternalidObjecttypeFal
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchError](src/ActOn/Errors/UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchError.cs)&gt;</code>
 
@@ -9566,7 +9568,7 @@ catch (ApiException<UpdateContactInTheActOnContactsListByExternalidObjecttypeFal
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateContactInTheActOnContactsListById(UpdateContactInTheActOnContactsListByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateContactInTheActOnContactsListById(UpdateContactInTheActOnContactsListByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9585,13 +9587,13 @@ try
             AccountId = "some example string",
             Id = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateContactInTheActOnContactsListByIdError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9614,7 +9616,7 @@ catch (ApiException<UpdateContactInTheActOnContactsListByIdError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateContactInTheActOnContactsListByIdError](src/ActOn/Errors/UpdateContactInTheActOnContactsListByIdError.cs)&gt;</code>
 
@@ -9627,7 +9629,7 @@ catch (ApiException<UpdateContactInTheActOnContactsListByIdError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateContactsInTheActOnContactsListByEmailAddress(UpdateContactsInTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateContactsInTheActOnContactsListByEmailAddress(UpdateContactsInTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9646,13 +9648,13 @@ try
             AccountId = "some example string",
             EmailAddress = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateContactsInTheActOnContactsListByEmailAddressError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9675,7 +9677,7 @@ catch (ApiException<UpdateContactsInTheActOnContactsListByEmailAddressError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateContactsInTheActOnContactsListByEmailAddressError](src/ActOn/Errors/UpdateContactsInTheActOnContactsListByEmailAddressError.cs)&gt;</code>
 
@@ -9688,7 +9690,7 @@ catch (ApiException<UpdateContactsInTheActOnContactsListByEmailAddressError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateFielddefinition(UpdateFielddefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateFielddefinition(UpdateFielddefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9706,13 +9708,13 @@ try
         AccountId = "some example string",
         FieldId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateFielddefinitionError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9735,7 +9737,7 @@ catch (ApiException<UpdateFielddefinitionError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateFielddefinitionError](src/ActOn/Errors/UpdateFielddefinitionError.cs)&gt;</code>
 
@@ -9748,7 +9750,7 @@ catch (ApiException<UpdateFielddefinitionError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated(UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated(UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9767,13 +9769,13 @@ try
             AccountId = "some example string",
             SegmentId = "some example string",
         });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError> ex)
 {
-    if (ex.Error.TryGetAnonymousObject(out var error))
+    if (ex.Error.TryGetMapOfJsonElement(out var error))
     {
-        // TODO: Handle 'error' of type object
+        // TODO: Handle 'error' of type IReadOnlyDictionary<string, JsonElement>
     }
 }
 ```
@@ -9796,7 +9798,7 @@ catch (ApiException<UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdate
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError](src/ActOn/Errors/UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError.cs)&gt;</code>
 
@@ -9876,7 +9878,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteAccountUser(DeleteAccountUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteAccountUser(DeleteAccountUserRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9900,7 +9902,7 @@ Delete one user from an account.
 try
 {
     var response = await client.User.DeleteAccountUser(new DeleteAccountUserRequest { Email = "some example string" });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -9926,7 +9928,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 
@@ -9939,7 +9941,7 @@ catch (ApiException<RawError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;object&gt; DeleteAccountUsers(DeleteAccountUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; DeleteAccountUsers(DeleteAccountUsersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -9963,7 +9965,7 @@ Delete one or more users from an account.
 try
 {
     var response = await client.User.DeleteAccountUsers(new DeleteAccountUsersRequest());
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<RawError> ex)
 {
@@ -9989,7 +9991,7 @@ catch (ApiException<RawError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/ActOn/Core/Exceptions/ApiException.cs)&lt;[RawError](src/ActOn/Core/ErrorResponse/RawError.cs)&gt;</code>
 

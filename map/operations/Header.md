@@ -10,20 +10,20 @@ Accessor: `client.Header` · Source: `src/ActOn/Api/Header.cs` · 5 operations
 
 - **Auth**: `options.Sec0`
 - **Signature**: `AddAHeader(AddAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `AddAHeaderRequest` | `src/ActOn/Requests/Header/AddAHeaderRequest.cs` |
-| `Api1HeaderRequest1` | `src/ActOn/Models/Api1HeaderRequest1.cs` |
+| `Api1HeaderRequestAddAHeader` | `src/ActOn/Models/Api1HeaderRequestAddAHeader.cs` |
 
 ### DeleteAHeader
 
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteAHeader(DeleteAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -35,7 +35,7 @@ Accessor: `client.Header` · Source: `src/ActOn/Api/Header.cs` · 5 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAHeader(GetAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -46,7 +46,7 @@ Accessor: `client.Header` · Source: `src/ActOn/Api/Header.cs` · 5 operations
 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetHeaderList(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 ### UpdateAHeader
@@ -54,7 +54,7 @@ Accessor: `client.Header` · Source: `src/ActOn/Api/Header.cs` · 5 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateAHeader(UpdateAHeaderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

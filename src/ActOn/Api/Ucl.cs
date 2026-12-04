@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -31,11 +33,11 @@ public sealed class Ucl
     /// Add a single contact to the Act-On Contacts List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddASingleContactToTheActOnContactsListError"/> when the server returns an error response.</exception>
-    public Task<object> AddASingleContactToTheActOnContactsList(AddASingleContactToTheActOnContactsListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> AddASingleContactToTheActOnContactsList(AddASingleContactToTheActOnContactsListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -45,7 +47,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             AddASingleContactToTheActOnContactsListError.Response,
             _auth.Sec0,
             requestOptions,
@@ -55,11 +57,11 @@ public sealed class Ucl
     /// Add Contacts to a Direct Select Segment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddContactsToADirectSelectSegmentError"/> when the server returns an error response.</exception>
-    public Task<object> AddContactsToADirectSelectSegment(AddContactsToADirectSelectSegmentRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> AddContactsToADirectSelectSegment(AddContactsToADirectSelectSegmentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -69,7 +71,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             AddContactsToADirectSelectSegmentError.Response,
             _auth.Sec0,
             requestOptions,
@@ -79,11 +81,11 @@ public sealed class Ucl
     /// Add Contacts to a Direct Select Segment By External id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddContactsToADirectSelectSegmentByExternalIdError"/> when the server returns an error response.</exception>
-    public Task<object> AddContactsToADirectSelectSegmentByExternalId(AddContactsToADirectSelectSegmentByExternalIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> AddContactsToADirectSelectSegmentByExternalId(AddContactsToADirectSelectSegmentByExternalIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -93,7 +95,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             AddContactsToADirectSelectSegmentByExternalIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -103,7 +105,7 @@ public sealed class Ucl
     /// Add Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="UclV2SchemaFieldResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddFieldError"/> when the server returns an error response.</exception>
@@ -127,7 +129,7 @@ public sealed class Ucl
     /// Create a segment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="UclV2SegmentResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateASegmentError"/> when the server returns an error response.</exception>
@@ -151,7 +153,7 @@ public sealed class Ucl
     /// Create an Import Definition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="UclV2ImportDefinitionResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateAnImportDefinitionError"/> when the server returns an error response.</exception>
@@ -175,11 +177,11 @@ public sealed class Ucl
     /// Delete contact in the Act-On Contacts List by email address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteContactInTheActOnContactsListByEmailAddressError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteContactInTheActOnContactsListByEmailAddress(DeleteContactInTheActOnContactsListByEmailAddressRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteContactInTheActOnContactsListByEmailAddress(DeleteContactInTheActOnContactsListByEmailAddressRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -192,7 +194,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteContactInTheActOnContactsListByEmailAddressError.Response,
             _auth.Sec0,
             requestOptions,
@@ -202,7 +204,7 @@ public sealed class Ucl
     /// Delete contact in the Act-On Contacts List by externalId and object type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="bool"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteContactInTheActOnContactsListByExternalidAndObjectTypeError"/> when the server returns an error response.</exception>
@@ -230,11 +232,11 @@ public sealed class Ucl
     /// Delete contacts in the Act-On Contacts List by emails
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteContactsInTheActOnContactsListByEmailsError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteContactsInTheActOnContactsListByEmails(DeleteContactsInTheActOnContactsListByEmailsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteContactsInTheActOnContactsListByEmails(DeleteContactsInTheActOnContactsListByEmailsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -244,7 +246,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteContactsInTheActOnContactsListByEmailsError.Response,
             _auth.Sec0,
             requestOptions,
@@ -254,11 +256,11 @@ public sealed class Ucl
     /// Delete contacts in the Act-On Contacts List by ids
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteContactsInTheActOnContactsListByIdsError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteContactsInTheActOnContactsListByIds(DeleteContactsInTheActOnContactsListByIdsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteContactsInTheActOnContactsListByIds(DeleteContactsInTheActOnContactsListByIdsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -268,7 +270,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteContactsInTheActOnContactsListByIdsError.Response,
             _auth.Sec0,
             requestOptions,
@@ -278,11 +280,11 @@ public sealed class Ucl
     /// Delete Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteFieldError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteField(DeleteFieldRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteField(DeleteFieldRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -292,7 +294,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteFieldError.Response,
             _auth.Sec0,
             requestOptions,
@@ -302,11 +304,11 @@ public sealed class Ucl
     /// Delete Import Definition by Id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteImportDefinitionByIdError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteImportDefinitionById(DeleteImportDefinitionByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteImportDefinitionById(DeleteImportDefinitionByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -319,7 +321,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteImportDefinitionByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -329,11 +331,11 @@ public sealed class Ucl
     /// Delete Segment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteSegmentError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteSegment(DeleteSegmentRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteSegment(DeleteSegmentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -343,7 +345,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteSegmentError.Response,
             _auth.Sec0,
             requestOptions,
@@ -353,11 +355,11 @@ public sealed class Ucl
     /// Get all scores for a contact by email address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAllScoresForAContactByEmailAddressError"/> when the server returns an error response.</exception>
-    public Task<object> GetAllScoresForAContactByEmailAddress(GetAllScoresForAContactByEmailAddressRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAllScoresForAContactByEmailAddress(GetAllScoresForAContactByEmailAddressRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -370,7 +372,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetAllScoresForAContactByEmailAddressError.Response,
             _auth.Sec0,
             requestOptions,
@@ -380,11 +382,11 @@ public sealed class Ucl
     /// Get all scores for a contact by externalId and object type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAllScoresForAContactByExternalidAndObjectTypeError"/> when the server returns an error response.</exception>
-    public Task<object> GetAllScoresForAContactByExternalidAndObjectType(GetAllScoresForAContactByExternalidAndObjectTypeRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAllScoresForAContactByExternalidAndObjectType(GetAllScoresForAContactByExternalidAndObjectTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -398,7 +400,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetAllScoresForAContactByExternalidAndObjectTypeError.Response,
             _auth.Sec0,
             requestOptions,
@@ -408,11 +410,11 @@ public sealed class Ucl
     /// Get all scores for a contact by id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAllScoresForAContactByIdError"/> when the server returns an error response.</exception>
-    public Task<object> GetAllScoresForAContactById(GetAllScoresForAContactByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAllScoresForAContactById(GetAllScoresForAContactByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -422,7 +424,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetAllScoresForAContactByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -432,11 +434,11 @@ public sealed class Ucl
     /// Get all segments that the contact belong by email address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAllSegmentsThatTheContactBelongByEmailAddressError"/> when the server returns an error response.</exception>
-    public Task<object> GetAllSegmentsThatTheContactBelongByEmailAddress(GetAllSegmentsThatTheContactBelongByEmailAddressRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAllSegmentsThatTheContactBelongByEmailAddress(GetAllSegmentsThatTheContactBelongByEmailAddressRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -449,7 +451,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetAllSegmentsThatTheContactBelongByEmailAddressError.Response,
             _auth.Sec0,
             requestOptions,
@@ -459,11 +461,11 @@ public sealed class Ucl
     /// Get all segments that the contact belong by externalId and object type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeError"/> when the server returns an error response.</exception>
-    public Task<object> GetAllSegmentsThatTheContactBelongByExternalidAndObjectType(GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAllSegmentsThatTheContactBelongByExternalidAndObjectType(GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -477,7 +479,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeError.Response,
             _auth.Sec0,
             requestOptions,
@@ -487,11 +489,11 @@ public sealed class Ucl
     /// Get all segments that the contact belong by id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAllSegmentsThatTheContactBelongByIdError"/> when the server returns an error response.</exception>
-    public Task<object> GetAllSegmentsThatTheContactBelongById(GetAllSegmentsThatTheContactBelongByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAllSegmentsThatTheContactBelongById(GetAllSegmentsThatTheContactBelongByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -501,7 +503,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetAllSegmentsThatTheContactBelongByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -511,11 +513,11 @@ public sealed class Ucl
     /// Get contact history by email address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactHistoryByEmailAddressError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactHistoryByEmailAddress(GetContactHistoryByEmailAddressRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactHistoryByEmailAddress(GetContactHistoryByEmailAddressRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -528,7 +530,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactHistoryByEmailAddressError.Response,
             _auth.Sec0,
             requestOptions,
@@ -538,11 +540,11 @@ public sealed class Ucl
     /// Get contact history by externalId and object type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactHistoryByExternalidAndObjectTypeError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactHistoryByExternalidAndObjectType(GetContactHistoryByExternalidAndObjectTypeRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactHistoryByExternalidAndObjectType(GetContactHistoryByExternalidAndObjectTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -556,7 +558,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactHistoryByExternalidAndObjectTypeError.Response,
             _auth.Sec0,
             requestOptions,
@@ -566,11 +568,11 @@ public sealed class Ucl
     /// Get contact history by id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactHistoryByIdError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactHistoryById(GetContactHistoryByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactHistoryById(GetContactHistoryByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -580,7 +582,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactHistoryByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -590,11 +592,11 @@ public sealed class Ucl
     /// Get contact in the Act-On Contacts List by cookie id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactInTheActOnContactsListByCookieIdError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactInTheActOnContactsListByCookieId(GetContactInTheActOnContactsListByCookieIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactInTheActOnContactsListByCookieId(GetContactInTheActOnContactsListByCookieIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -604,7 +606,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactInTheActOnContactsListByCookieIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -614,11 +616,11 @@ public sealed class Ucl
     /// Get contact in the Act-On Contacts List by externalId and object type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactInTheActOnContactsListByExternalidAndObjectTypeError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactInTheActOnContactsListByExternalidAndObjectType(GetContactInTheActOnContactsListByExternalidAndObjectTypeRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactInTheActOnContactsListByExternalidAndObjectType(GetContactInTheActOnContactsListByExternalidAndObjectTypeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -632,7 +634,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactInTheActOnContactsListByExternalidAndObjectTypeError.Response,
             _auth.Sec0,
             requestOptions,
@@ -642,11 +644,11 @@ public sealed class Ucl
     /// Get contact in the Act-On Contacts List by id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactInTheActOnContactsListByIdError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactInTheActOnContactsListById(GetContactInTheActOnContactsListByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactInTheActOnContactsListById(GetContactInTheActOnContactsListByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -656,7 +658,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactInTheActOnContactsListByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -666,11 +668,11 @@ public sealed class Ucl
     /// Get Contacts from a Segment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactsFromASegmentError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactsFromASegment(GetContactsFromASegmentRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactsFromASegment(GetContactsFromASegmentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -680,7 +682,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactsFromASegmentError.Response,
             _auth.Sec0,
             requestOptions,
@@ -690,11 +692,11 @@ public sealed class Ucl
     /// Get contacts from the Act-On Contacts List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactsFromTheActOnContactsListError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactsFromTheActOnContactsList(GetContactsFromTheActOnContactsListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactsFromTheActOnContactsList(GetContactsFromTheActOnContactsListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -711,7 +713,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactsFromTheActOnContactsListError.Response,
             _auth.Sec0,
             requestOptions,
@@ -721,11 +723,11 @@ public sealed class Ucl
     /// Get contacts from the Act-On Contacts List by email address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactsFromTheActOnContactsListByEmailAddressError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactsFromTheActOnContactsListByEmailAddress(GetContactsFromTheActOnContactsListByEmailAddressRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactsFromTheActOnContactsListByEmailAddress(GetContactsFromTheActOnContactsListByEmailAddressRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -738,7 +740,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactsFromTheActOnContactsListByEmailAddressError.Response,
             _auth.Sec0,
             requestOptions,
@@ -748,11 +750,11 @@ public sealed class Ucl
     /// Get contacts from the Act-On Contacts List specifying the fields to be returned
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedError"/> when the server returns an error response.</exception>
-    public Task<object> GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturned(GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturned(GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -769,7 +771,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedError.Response,
             _auth.Sec0,
             requestOptions,
@@ -779,11 +781,11 @@ public sealed class Ucl
     /// Get Import Definition by Id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetImportDefinitionByIdError"/> when the server returns an error response.</exception>
-    public Task<object> GetImportDefinitionById(GetImportDefinitionByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetImportDefinitionById(GetImportDefinitionByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -796,7 +798,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetImportDefinitionByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -806,11 +808,11 @@ public sealed class Ucl
     /// Get Import Definitions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetImportDefinitionsError"/> when the server returns an error response.</exception>
-    public Task<object> GetImportDefinitions(GetImportDefinitionsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetImportDefinitions(GetImportDefinitionsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -820,7 +822,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetImportDefinitionsError.Response,
             _auth.Sec0,
             requestOptions,
@@ -830,7 +832,7 @@ public sealed class Ucl
     /// Get Import status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="UclV2ImportStatusResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetImportStatusError"/> when the server returns an error response.</exception>
@@ -854,11 +856,11 @@ public sealed class Ucl
     /// Get Schema
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSchemaApiError"/> when the server returns an error response.</exception>
-    public Task<object> GetSchema(GetSchemaOperationRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetSchema(GetSchemaOperationRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -868,7 +870,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetSchemaApiError.Response,
             _auth.Sec0,
             requestOptions,
@@ -878,11 +880,11 @@ public sealed class Ucl
     /// Get Segment by Id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSegmentByIdError"/> when the server returns an error response.</exception>
-    public Task<object> GetSegmentById(GetSegmentByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetSegmentById(GetSegmentByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -892,7 +894,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetSegmentByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -902,11 +904,11 @@ public sealed class Ucl
     /// Get Segments
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSegmentsError"/> when the server returns an error response.</exception>
-    public Task<object> GetSegments(GetSegmentsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetSegments(GetSegmentsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -916,7 +918,7 @@ public sealed class Ucl
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetSegmentsError.Response,
             _auth.Sec0,
             requestOptions,
@@ -926,7 +928,7 @@ public sealed class Ucl
     /// Import Contacts
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="UclV2ImportContactsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ImportContactsError"/> when the server returns an error response.</exception>
@@ -953,11 +955,11 @@ public sealed class Ucl
     /// Remove Contacts from Direct Select Segment
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RemoveContactsFromDirectSelectSegmentError"/> when the server returns an error response.</exception>
-    public Task<object> RemoveContactsFromDirectSelectSegment(RemoveContactsFromDirectSelectSegmentRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> RemoveContactsFromDirectSelectSegment(RemoveContactsFromDirectSelectSegmentRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -967,7 +969,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RemoveContactsFromDirectSelectSegmentError.Response,
             _auth.Sec0,
             requestOptions,
@@ -977,11 +979,11 @@ public sealed class Ucl
     /// Remove Contacts from Direct Select Segment by email
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RemoveContactsFromDirectSelectSegmentByEmailError"/> when the server returns an error response.</exception>
-    public Task<object> RemoveContactsFromDirectSelectSegmentByEmail(RemoveContactsFromDirectSelectSegmentByEmailRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> RemoveContactsFromDirectSelectSegmentByEmail(RemoveContactsFromDirectSelectSegmentByEmailRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -991,7 +993,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RemoveContactsFromDirectSelectSegmentByEmailError.Response,
             _auth.Sec0,
             requestOptions,
@@ -1001,11 +1003,11 @@ public sealed class Ucl
     /// Remove Contacts from Direct Select Segment by external id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RemoveContactsFromDirectSelectSegmentByExternalIdError"/> when the server returns an error response.</exception>
-    public Task<object> RemoveContactsFromDirectSelectSegmentByExternalId(RemoveContactsFromDirectSelectSegmentByExternalIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> RemoveContactsFromDirectSelectSegmentByExternalId(RemoveContactsFromDirectSelectSegmentByExternalIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1015,7 +1017,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RemoveContactsFromDirectSelectSegmentByExternalIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -1025,7 +1027,7 @@ public sealed class Ucl
     /// Import Contacts
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="UclV2UclV2ImportContactsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="TestApiError"/> when the server returns an error response.</exception>
@@ -1055,11 +1057,11 @@ public sealed class Ucl
     /// Update an Import Definition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateAnImportDefinitionError"/> when the server returns an error response.</exception>
-    public Task<object> UpdateAnImportDefinition(UpdateAnImportDefinitionRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateAnImportDefinition(UpdateAnImportDefinitionRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1072,7 +1074,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateAnImportDefinitionError.Response,
             _auth.Sec0,
             requestOptions,
@@ -1082,11 +1084,11 @@ public sealed class Ucl
     /// Update contact in the Act-On Contacts list by externalId &amp; objectType, fallback…
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchError"/> when the server returns an error response.</exception>
-    public Task<object> UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatch(UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatch(UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1100,7 +1102,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchError.Response,
             _auth.Sec0,
             requestOptions,
@@ -1110,11 +1112,11 @@ public sealed class Ucl
     /// Update contact in the Act-On Contacts List by id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateContactInTheActOnContactsListByIdError"/> when the server returns an error response.</exception>
-    public Task<object> UpdateContactInTheActOnContactsListById(UpdateContactInTheActOnContactsListByIdRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateContactInTheActOnContactsListById(UpdateContactInTheActOnContactsListByIdRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1124,7 +1126,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateContactInTheActOnContactsListByIdError.Response,
             _auth.Sec0,
             requestOptions,
@@ -1134,11 +1136,11 @@ public sealed class Ucl
     /// Update contacts in the Act-On Contacts List by email address
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateContactsInTheActOnContactsListByEmailAddressError"/> when the server returns an error response.</exception>
-    public Task<object> UpdateContactsInTheActOnContactsListByEmailAddress(UpdateContactsInTheActOnContactsListByEmailAddressRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateContactsInTheActOnContactsListByEmailAddress(UpdateContactsInTheActOnContactsListByEmailAddressRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1151,7 +1153,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateContactsInTheActOnContactsListByEmailAddressError.Response,
             _auth.Sec0,
             requestOptions,
@@ -1161,11 +1163,11 @@ public sealed class Ucl
     /// Update FieldDefinition
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateFielddefinitionError"/> when the server returns an error response.</exception>
-    public Task<object> UpdateFielddefinition(UpdateFielddefinitionRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateFielddefinition(UpdateFielddefinitionRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1175,7 +1177,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateFielddefinitionError.Response,
             _auth.Sec0,
             requestOptions,
@@ -1185,11 +1187,11 @@ public sealed class Ucl
     /// Update Segment. If it's a Direct Select Segment, only the name can be updated
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError"/> when the server returns an error response.</exception>
-    public Task<object> UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated(UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated(UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -1199,7 +1201,7 @@ public sealed class Ucl
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError.Response,
             _auth.Sec0,
             requestOptions,

@@ -7,5 +7,5 @@ namespace ActOn.Requests.Header;
 /// </summary>
 public sealed record AddAHeaderRequest
 {
-    public Api1HeaderRequest1? Body { get; init; }
+    public Api1HeaderRequestAddAHeader? Body { get; init; }
 }

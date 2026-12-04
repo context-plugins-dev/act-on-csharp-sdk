@@ -17,5 +17,5 @@ public sealed record UpdateAnImportDefinitionRequest
     /// </summary>
     public required string ImportDefinitionId { get; init; }
 
-    public UclV2ImportDefinitionRequest1? Body { get; init; }
+    public UclV2ImportDefinitionRequestUpdateAnImportDefinition? Body { get; init; }
 }

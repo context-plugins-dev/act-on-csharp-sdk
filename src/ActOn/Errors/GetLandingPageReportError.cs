@@ -9,36 +9,39 @@ namespace ActOn.Errors;
 
 public sealed class GetLandingPageReportError : ApiError
 {
-    private readonly Optional<Api1PageReport400Error1> _api1PageReport400Error1Value;
+    private readonly Optional<Api1PageReport400ErrorGetLandingPageReport> _api1PageReport400ErrorGetLandingPageReportValue;
 
-    private GetLandingPageReportError(Optional<Api1PageReport400Error1> api1PageReport400Error1Value,
+    private GetLandingPageReportError(Optional<Api1PageReport400ErrorGetLandingPageReport> api1PageReport400ErrorGetLandingPageReportValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _api1PageReport400Error1Value = api1PageReport400Error1Value;
+        _api1PageReport400ErrorGetLandingPageReportValue = api1PageReport400ErrorGetLandingPageReportValue;
     }
 
-    private static GetLandingPageReportError AsApi1PageReport400Error1(Api1PageReport400Error1 value) =>
-        new(Optional<Api1PageReport400Error1>.Some(value), default);
+    private static GetLandingPageReportError AsApi1PageReport400ErrorGetLandingPageReport(Api1PageReport400ErrorGetLandingPageReport value) =>
+        new(Optional<Api1PageReport400ErrorGetLandingPageReport>.Some(value), default);
 
     private static GetLandingPageReportError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetApi1PageReport400Error1([NotNullWhen(true)] out Api1PageReport400Error1? value) =>
-        _api1PageReport400Error1Value.TryGetValue(out value);
+    public bool TryGetApi1PageReport400ErrorGetLandingPageReport([NotNullWhen(true)] out Api1PageReport400ErrorGetLandingPageReport? value) =>
+        _api1PageReport400ErrorGetLandingPageReportValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<Api1PageReport400Error1, TResult> onApi1PageReport400Error1,
+    public TResult Match<TResult>(Func<Api1PageReport400ErrorGetLandingPageReport, TResult> onApi1PageReport400ErrorGetLandingPageReport,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetApi1PageReport400Error1(out var api1PageReport400Error1Value) => onApi1PageReport400Error1(
-                api1PageReport400Error1Value),
+            _ when TryGetApi1PageReport400ErrorGetLandingPageReport(
+                out var api1PageReport400ErrorGetLandingPageReportValue) => onApi1PageReport400ErrorGetLandingPageReport(
+                api1PageReport400ErrorGetLandingPageReportValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetLandingPageReportError)} holds no value.")
         };
 
-    public void Match(Action<Api1PageReport400Error1> onApi1PageReport400Error1, Action<RawError> otherwise)
+    public void Match(Action<Api1PageReport400ErrorGetLandingPageReport> onApi1PageReport400ErrorGetLandingPageReport,
+        Action<RawError> otherwise)
     {
-        if (TryGetApi1PageReport400Error1(out var api1PageReport400Error1Value)) onApi1PageReport400Error1(
-            api1PageReport400Error1Value);
+        if (TryGetApi1PageReport400ErrorGetLandingPageReport(
+            out var api1PageReport400ErrorGetLandingPageReportValue)) onApi1PageReport400ErrorGetLandingPageReport(
+            api1PageReport400ErrorGetLandingPageReportValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetLandingPageReportError)} holds no value.");
     }
@@ -46,7 +49,8 @@ public sealed class GetLandingPageReportError : ApiError
     private static Task<GetLandingPageReportError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            400 => response.Json<Api1PageReport400Error1>().As(AsApi1PageReport400Error1),
+            400 => response.Json<Api1PageReport400ErrorGetLandingPageReport>().As(
+                AsApi1PageReport400ErrorGetLandingPageReport),
             _ => response.RawBody().As(AsFallback)
         };
 

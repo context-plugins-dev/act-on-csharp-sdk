@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -32,11 +34,11 @@ public sealed class CustomDataSchemaApi
     /// Adds fields to Custom Data schemas
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddFieldsError"/> when the server returns an error response.</exception>
-    public Task<object> AddFields(AddFieldsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> AddFields(AddFieldsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -46,7 +48,7 @@ public sealed class CustomDataSchemaApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             AddFieldsError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -56,11 +58,11 @@ public sealed class CustomDataSchemaApi
     /// Create a Custom Data schema
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateSchemaError"/> when the server returns an error response.</exception>
-    public Task<object> CreateSchema(CreateSchemaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CreateSchema(CreateSchemaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -70,7 +72,7 @@ public sealed class CustomDataSchemaApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CreateSchemaError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -80,11 +82,11 @@ public sealed class CustomDataSchemaApi
     /// Deletes all Custom Data schemas
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAllSchemasError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteAllSchemas(DeleteAllSchemasRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteAllSchemas(DeleteAllSchemasRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -94,7 +96,7 @@ public sealed class CustomDataSchemaApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteAllSchemasError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -104,11 +106,11 @@ public sealed class CustomDataSchemaApi
     /// Deletes fields from Custom Data schemas
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteFieldsError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteFields(DeleteFieldsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteFields(DeleteFieldsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -118,7 +120,7 @@ public sealed class CustomDataSchemaApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteFieldsError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -128,11 +130,11 @@ public sealed class CustomDataSchemaApi
     /// Deletes one Custom Data schema
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteSchemaError"/> when the server returns an error response.</exception>
-    public Task<object> DeleteSchema(DeleteSchemaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteSchema(DeleteSchemaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -142,7 +144,7 @@ public sealed class CustomDataSchemaApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             DeleteSchemaError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -152,14 +154,14 @@ public sealed class CustomDataSchemaApi
     /// Returns all Custom Data schemas
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAllSchemasError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get all Custom Data schemas
     /// </remarks>
-    public Task<object> GetAllSchemas(GetAllSchemasRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetAllSchemas(GetAllSchemasRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -169,7 +171,7 @@ public sealed class CustomDataSchemaApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetAllSchemasError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -179,14 +181,14 @@ public sealed class CustomDataSchemaApi
     /// Returns a Custom Data schema
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSchemaError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get a Custom Data schema
     /// </remarks>
-    public Task<object> GetSchema(GetSchemaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetSchema(GetSchemaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -196,7 +198,7 @@ public sealed class CustomDataSchemaApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetSchemaError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -206,14 +208,14 @@ public sealed class CustomDataSchemaApi
     /// Updates Custom Data schema field properties
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateFieldsError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Updates a Custom Data schema fields basic properties
     /// </remarks>
-    public Task<object> UpdateFields(UpdateFieldsRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateFields(UpdateFieldsRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -223,7 +225,7 @@ public sealed class CustomDataSchemaApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateFieldsError.Response,
             _auth.BearerAuth,
             requestOptions,
@@ -233,11 +235,11 @@ public sealed class CustomDataSchemaApi
     /// Updates a Custom Data schema basic properties
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateSchemaError"/> when the server returns an error response.</exception>
-    public Task<object> UpdateSchema(UpdateSchemaRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateSchema(UpdateSchemaRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -247,7 +249,7 @@ public sealed class CustomDataSchemaApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             UpdateSchemaError.Response,
             _auth.BearerAuth,
             requestOptions,

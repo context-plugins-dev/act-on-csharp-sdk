@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using ActOn.Core.Extensions;
 using ActOn.Core.Models;
 
 namespace ActOn.Models;
@@ -52,7 +54,7 @@ public record DataQueryRequestDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("pagination")]
-    public PaginationDto1? Pagination { get; init; }
+    public PaginationDtoDataQueryRequestDto? Pagination { get; init; }
 
     /// <summary>
     /// Sort by field. Reference Act-On Contacts fields by the prefix <c>aoc.</c> if they overlap with custom object fields. DEPRECATED: Use sortFields instead for multiple field sorting.
@@ -89,7 +91,7 @@ public record DataQueryRequestDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("joinStrategy")]
-    public JoinStrategyDto2? JoinStrategy { get; init; }
+    public JoinStrategyDtoDataQueryRequestDto? JoinStrategy { get; init; }
 
     /// <summary>
     /// Search term.
@@ -107,4 +109,50 @@ public record DataQueryRequestDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(DataQueryRequestDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return OtherObject.ValueEquals(other.OtherObject)
+            && OtherDataset.ValueEquals(other.OtherDataset)
+            && SelectFields.ValueEquals(other.SelectFields)
+            && Page.ValueEquals(other.Page)
+            && Size.ValueEquals(other.Size)
+            && Pagination.ValueEquals(other.Pagination)
+            && SortBy.ValueEquals(other.SortBy)
+            && SortByDirection.ValueEquals(other.SortByDirection)
+            && SortFields.ValueEquals(other.SortFields)
+            && FilterExpression.ValueEquals(other.FilterExpression)
+            && JoinStrategy.ValueEquals(other.JoinStrategy)
+            && SearchTerm.ValueEquals(other.SearchTerm)
+            && DatetimeFieldsTimezone.ValueEquals(other.DatetimeFieldsTimezone)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(OtherObject);
+        hash.AddValue(OtherDataset);
+        hash.AddValue(SelectFields);
+        hash.AddValue(Page);
+        hash.AddValue(Size);
+        hash.AddValue(Pagination);
+        hash.AddValue(SortBy);
+        hash.AddValue(SortByDirection);
+        hash.AddValue(SortFields);
+        hash.AddValue(FilterExpression);
+        hash.AddValue(JoinStrategy);
+        hash.AddValue(SearchTerm);
+        hash.AddValue(DatetimeFieldsTimezone);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

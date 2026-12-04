@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Text.Json;
 using System.Threading.Tasks;
 using ActOn.Core.ErrorResponse;
 using ActOn.Core.Models;
@@ -9,50 +11,50 @@ namespace ActOn.Errors;
 
 public sealed class DeleteIdsError : ApiError
 {
-    private readonly Optional<object> _anonymousObjectValue;
-
     private readonly Optional<HttpErrorResponse> _httpErrorResponseValue;
 
-    private DeleteIdsError(Optional<object> anonymousObjectValue,
-        Optional<HttpErrorResponse> httpErrorResponseValue,
+    private readonly Optional<IReadOnlyDictionary<string, JsonElement>> _mapOfJsonElementValue;
+
+    private DeleteIdsError(Optional<HttpErrorResponse> httpErrorResponseValue,
+        Optional<IReadOnlyDictionary<string, JsonElement>> mapOfJsonElementValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _anonymousObjectValue = anonymousObjectValue;
         _httpErrorResponseValue = httpErrorResponseValue;
+        _mapOfJsonElementValue = mapOfJsonElementValue;
     }
 
-    private static DeleteIdsError AsAnonymousObject(object value) =>
-        new(Optional<object>.Some(value), default, default);
-
     private static DeleteIdsError AsHttpErrorResponse(HttpErrorResponse value) =>
-        new(default, Optional<HttpErrorResponse>.Some(value), default);
+        new(Optional<HttpErrorResponse>.Some(value), default, default);
+
+    private static DeleteIdsError AsMapOfJsonElement(IReadOnlyDictionary<string, JsonElement> value) =>
+        new(default, Optional<IReadOnlyDictionary<string, JsonElement>>.Some(value), default);
 
     private static DeleteIdsError AsFallback(RawError value) => new(default, default, Optional<RawError>.Some(value));
-
-    public bool TryGetAnonymousObject([NotNullWhen(true)] out object? value) =>
-        _anonymousObjectValue.TryGetValue(out value);
 
     public bool TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value) =>
         _httpErrorResponseValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<object, TResult> onAnonymousObject,
-        Func<HttpErrorResponse, TResult> onHttpErrorResponse,
+    public bool TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value) =>
+        _mapOfJsonElementValue.TryGetValue(out value);
+
+    public TResult Match<TResult>(Func<HttpErrorResponse, TResult> onHttpErrorResponse,
+        Func<IReadOnlyDictionary<string, JsonElement>, TResult> onMapOfJsonElement,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetAnonymousObject(out var anonymousObjectValue) => onAnonymousObject(anonymousObjectValue),
             _ when TryGetHttpErrorResponse(out var httpErrorResponseValue) => onHttpErrorResponse(
                 httpErrorResponseValue),
+            _ when TryGetMapOfJsonElement(out var mapOfJsonElementValue) => onMapOfJsonElement(mapOfJsonElementValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(DeleteIdsError)} holds no value.")
         };
 
-    public void Match(Action<object> onAnonymousObject,
-        Action<HttpErrorResponse> onHttpErrorResponse,
+    public void Match(Action<HttpErrorResponse> onHttpErrorResponse,
+        Action<IReadOnlyDictionary<string, JsonElement>> onMapOfJsonElement,
         Action<RawError> otherwise)
     {
-        if (TryGetAnonymousObject(out var anonymousObjectValue)) onAnonymousObject(anonymousObjectValue);
-        else if (TryGetHttpErrorResponse(out var httpErrorResponseValue)) onHttpErrorResponse(httpErrorResponseValue);
+        if (TryGetHttpErrorResponse(out var httpErrorResponseValue)) onHttpErrorResponse(httpErrorResponseValue);
+        else if (TryGetMapOfJsonElement(out var mapOfJsonElementValue)) onMapOfJsonElement(mapOfJsonElementValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(DeleteIdsError)} holds no value.");
     }
@@ -61,7 +63,7 @@ public sealed class DeleteIdsError : ApiError
         response.StatusCode switch
         {
             400 or 401 or 500 => response.Json<HttpErrorResponse>().As(AsHttpErrorResponse),
-            403 => response.Json<object>().As(AsAnonymousObject),
+            403 => response.Json<IReadOnlyDictionary<string, JsonElement>>().As(AsMapOfJsonElement),
             _ => response.RawBody().As(AsFallback)
         };
 

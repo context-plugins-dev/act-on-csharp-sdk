@@ -12,9 +12,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `AddASingleContactToTheActOnContactsList(AddASingleContactToTheActOnContactsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CreateContactMethod`
 - **Query params (wire ← C#)**: `createContactMethod` ← `CreateContactMethod`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<AddASingleContactToTheActOnContactsListError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -28,9 +28,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `AddContactsToADirectSelectSegment(AddContactsToADirectSelectSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<AddContactsToADirectSelectSegmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -43,9 +43,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `AddContactsToADirectSelectSegmentByExternalId(AddContactsToADirectSelectSegmentByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<AddContactsToADirectSelectSegmentByExternalIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -60,7 +60,7 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
   - required: `AccountId`
 - **Returns**: `UclV2SchemaFieldResponse`
 - **Error**: `ApiException<AddFieldError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -76,7 +76,7 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
   - required: `AccountId`
 - **Returns**: `UclV2SegmentResponse`
 - **Error**: `ApiException<CreateASegmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -92,7 +92,7 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
   - required: `AccountId`
 - **Returns**: `UclV2ImportDefinitionResponse`
 - **Error**: `ApiException<CreateAnImportDefinitionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -107,9 +107,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `DeleteContactInTheActOnContactsListByEmailAddress(DeleteContactInTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `EmailAddress`
 - **Query params (wire ← C#)**: `deleteContactPolicy` ← `DeleteContactPolicy`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteContactInTheActOnContactsListByEmailAddressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -123,7 +123,7 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
   - required: `AccountId`, `ExternalId`, `ObjectType`
 - **Returns**: `bool`
 - **Error**: `ApiException<DeleteContactInTheActOnContactsListByExternalidAndObjectTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -136,9 +136,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `DeleteContactsInTheActOnContactsListByEmails(DeleteContactsInTheActOnContactsListByEmailsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Query params (wire ← C#)**: `deleteContactPolicy` ← `DeleteContactPolicy`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteContactsInTheActOnContactsListByEmailsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -151,9 +151,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteContactsInTheActOnContactsListByIds(DeleteContactsInTheActOnContactsListByIdsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteContactsInTheActOnContactsListByIdsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -166,9 +166,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteField(DeleteFieldRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `FieldId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteFieldError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -180,9 +180,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteImportDefinitionById(DeleteImportDefinitionByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ImportDefinitionId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteImportDefinitionByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -194,9 +194,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteSegment(DeleteSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteSegmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [403, 404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [403, 404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -208,9 +208,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAllScoresForAContactByEmailAddress(GetAllScoresForAContactByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `EmailAddress`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetAllScoresForAContactByEmailAddressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -222,9 +222,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAllScoresForAContactByExternalidAndObjectType(GetAllScoresForAContactByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ExternalId`, `ObjectType`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetAllScoresForAContactByExternalidAndObjectTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -236,9 +236,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAllScoresForAContactById(GetAllScoresForAContactByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetAllScoresForAContactByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -250,9 +250,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAllSegmentsThatTheContactBelongByEmailAddress(GetAllSegmentsThatTheContactBelongByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `EmailAddress`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetAllSegmentsThatTheContactBelongByEmailAddressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -264,9 +264,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAllSegmentsThatTheContactBelongByExternalidAndObjectType(GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ExternalId`, `ObjectType`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetAllSegmentsThatTheContactBelongByExternalidAndObjectTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -278,9 +278,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAllSegmentsThatTheContactBelongById(GetAllSegmentsThatTheContactBelongByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetAllSegmentsThatTheContactBelongByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -293,9 +293,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetContactHistoryByEmailAddress(GetContactHistoryByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `EmailAddress`
 - **Query params (wire ← C#)**: `monthsOfPastData` ← `MonthsOfPastData`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactHistoryByEmailAddressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -308,9 +308,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetContactHistoryByExternalidAndObjectType(GetContactHistoryByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ExternalId`, `ObjectType`
 - **Query params (wire ← C#)**: `monthsOfPastData` ← `MonthsOfPastData`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactHistoryByExternalidAndObjectTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -323,9 +323,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetContactHistoryById(GetContactHistoryByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Id`
 - **Query params (wire ← C#)**: `monthsOfPastData` ← `MonthsOfPastData`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactHistoryByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -337,9 +337,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetContactInTheActOnContactsListByCookieId(GetContactInTheActOnContactsListByCookieIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `CookieId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactInTheActOnContactsListByCookieIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -351,9 +351,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetContactInTheActOnContactsListByExternalidAndObjectType(GetContactInTheActOnContactsListByExternalidAndObjectTypeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ExternalId`, `ObjectType`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactInTheActOnContactsListByExternalidAndObjectTypeError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -365,9 +365,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetContactInTheActOnContactsListById(GetContactInTheActOnContactsListByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactInTheActOnContactsListByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -380,9 +380,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetContactsFromASegment(GetContactsFromASegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `pageSize` ← `PageSize`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactsFromASegmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -395,9 +395,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetContactsFromTheActOnContactsList(GetContactsFromTheActOnContactsListRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Query params (wire ← C#)**: `createdAfter` ← `CreatedAfter`, `createdBefore` ← `CreatedBefore`, `page` ← `Page`, `pageSize` ← `PageSize`, `updatedAfter` ← `UpdatedAfter`, `updatedBefore` ← `UpdatedBefore`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactsFromTheActOnContactsListError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -410,9 +410,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetContactsFromTheActOnContactsListByEmailAddress(GetContactsFromTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `EmailAddress`
 - **Query params (wire ← C#)**: `page` ← `Page`, `pageSize` ← `PageSize`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactsFromTheActOnContactsListByEmailAddressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -425,9 +425,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturned(GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Query params (wire ← C#)**: `createdAfter` ← `CreatedAfter`, `createdBefore` ← `CreatedBefore`, `page` ← `Page`, `pageSize` ← `PageSize`, `updatedAfter` ← `UpdatedAfter`, `updatedBefore` ← `UpdatedBefore`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetContactsFromTheActOnContactsListSpecifyingTheFieldsToBeReturnedError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -440,9 +440,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetImportDefinitionById(GetImportDefinitionByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ImportDefinitionId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetImportDefinitionByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -454,9 +454,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetImportDefinitions(GetImportDefinitionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetImportDefinitionsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -470,7 +470,7 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
   - required: `AccountId`, `ImportId`
 - **Returns**: `UclV2ImportStatusResponse`
 - **Error**: `ApiException<GetImportStatusError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -484,9 +484,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetSchema(GetSchemaOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Query params (wire ← C#)**: `skipHidden` ← `SkipHidden`, `skipReadOnly` ← `SkipReadOnly`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetSchemaApiError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -498,9 +498,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `GetSegmentById(GetSegmentByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetSegmentByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -513,9 +513,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `GetSegments(GetSegmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Query params (wire ← C#)**: `page` ← `Page`, `pageSize` ← `PageSize`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetSegmentsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -530,7 +530,7 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Query params (wire ← C#)**: `cleanupImportDefinition` ← `CleanupImportDefinition`
 - **Returns**: `UclV2ImportContactsResponse`
 - **Error**: `ApiException<ImportContactsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetUclV2ImportContacts400Error1([NotNullWhen(true)] out UclV2ImportContacts400Error1? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 403, 413, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetUclV2ImportContacts400ErrorImportContacts([NotNullWhen(true)] out UclV2ImportContacts400ErrorImportContacts? value)` [400] · `TryGetJsonElement(out JsonElement value)` [401, 403, 413, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -538,21 +538,21 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 | `UclV2ImportContactsRequest` | `src/ActOn/Models/UclV2ImportContactsRequest.cs` |
 | `UclV2ImportContactsResponse` | `src/ActOn/Models/UclV2ImportContactsResponse.cs` |
 | `ImportContactsError` | `src/ActOn/Errors/ImportContactsError.cs` |
-| `UclV2ImportContacts400Error1` | `src/ActOn/Models/UclV2ImportContacts400Error1.cs` |
+| `UclV2ImportContacts400ErrorImportContacts` | `src/ActOn/Models/UclV2ImportContacts400ErrorImportContacts.cs` |
 
 ### RemoveContactsFromDirectSelectSegment
 
 - **Auth**: `options.Sec0`
 - **Signature**: `RemoveContactsFromDirectSelectSegment(RemoveContactsFromDirectSelectSegmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RemoveContactsFromDirectSelectSegmentError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `RemoveContactsFromDirectSelectSegmentRequest` | `src/ActOn/Requests/Ucl/RemoveContactsFromDirectSelectSegmentRequest.cs` |
-| `UclV2SegmentContactsRequest1` | `src/ActOn/Models/UclV2SegmentContactsRequest1.cs` |
+| `UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment` | `src/ActOn/Models/UclV2SegmentContactsRequestRemoveContactsFromDirectSelectSegment.cs` |
 | `RemoveContactsFromDirectSelectSegmentError` | `src/ActOn/Errors/RemoveContactsFromDirectSelectSegmentError.cs` |
 
 ### RemoveContactsFromDirectSelectSegmentByEmail
@@ -561,9 +561,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `RemoveContactsFromDirectSelectSegmentByEmail(RemoveContactsFromDirectSelectSegmentByEmailRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`, `Email`
 - **Query params (wire ← C#)**: `email` ← `Email`, `policy` ← `Policy`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RemoveContactsFromDirectSelectSegmentByEmailError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -575,9 +575,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `RemoveContactsFromDirectSelectSegmentByExternalId(RemoveContactsFromDirectSelectSegmentByExternalIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RemoveContactsFromDirectSelectSegmentByExternalIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -606,14 +606,14 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateAnImportDefinition(UpdateAnImportDefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ImportDefinitionId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateAnImportDefinitionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `UpdateAnImportDefinitionRequest` | `src/ActOn/Requests/Ucl/UpdateAnImportDefinitionRequest.cs` |
-| `UclV2ImportDefinitionRequest1` | `src/ActOn/Models/UclV2ImportDefinitionRequest1.cs` |
+| `UclV2ImportDefinitionRequestUpdateAnImportDefinition` | `src/ActOn/Models/UclV2ImportDefinitionRequestUpdateAnImportDefinition.cs` |
 | `UpdateAnImportDefinitionError` | `src/ActOn/Errors/UpdateAnImportDefinitionError.cs` |
 
 ### UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatch
@@ -622,9 +622,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatch(UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ExternalId`, `ObjectType`
 - **Query params (wire ← C#)**: `upsertContactPolicy` ← `UpsertContactPolicy`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateContactInTheActOnContactsListByExternalidObjecttypeFallbackToEmailMatchError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -638,9 +638,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateContactInTheActOnContactsListById(UpdateContactInTheActOnContactsListByIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateContactInTheActOnContactsListByIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [404, 406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -654,9 +654,9 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Signature**: `UpdateContactsInTheActOnContactsListByEmailAddress(UpdateContactsInTheActOnContactsListByEmailAddressRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `EmailAddress`
 - **Query params (wire ← C#)**: `upsertContactPolicy` ← `UpsertContactPolicy`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateContactsInTheActOnContactsListByEmailAddressError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [406, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -670,14 +670,14 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateFielddefinition(UpdateFielddefinitionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `FieldId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateFielddefinitionError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [415, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `UpdateFielddefinitionRequest` | `src/ActOn/Requests/Ucl/UpdateFielddefinitionRequest.cs` |
-| `UclV2SchemaFieldRequest1` | `src/ActOn/Models/UclV2SchemaFieldRequest1.cs` |
+| `UclV2SchemaFieldRequestUpdateFielddefinition` | `src/ActOn/Models/UclV2SchemaFieldRequestUpdateFielddefinition.cs` |
 | `UpdateFielddefinitionError` | `src/ActOn/Errors/UpdateFielddefinitionError.cs` |
 
 ### UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated
@@ -685,13 +685,13 @@ Accessor: `client.Ucl` · Source: `src/ActOn/Api/Ucl.cs` · 46 operations
 - **Auth**: `options.Sec0`
 - **Signature**: `UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated(UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `SegmentId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetJsonElement(out JsonElement value)` [403, 404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetJsonElement(out JsonElement value)` [403, 404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedRequest` | `src/ActOn/Requests/Ucl/UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedRequest.cs` |
-| `UclV2SegmentRequest1` | `src/ActOn/Models/UclV2SegmentRequest1.cs` |
+| `UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated` | `src/ActOn/Models/UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated.cs` |
 | `UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError` | `src/ActOn/Errors/UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdatedError.cs` |
 

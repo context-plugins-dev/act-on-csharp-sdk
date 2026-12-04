@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using ActOn.Core.Extensions;
 using ActOn.Core.Models;
 
 namespace ActOn.Models;
@@ -36,4 +38,38 @@ public record Api1ListResponse
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Api1ListResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ListId.ValueEquals(other.ListId)
+            && Offset.ValueEquals(other.Offset)
+            && Count.ValueEquals(other.Count)
+            && TotalCount.ValueEquals(other.TotalCount)
+            && EmailColumn.ValueEquals(other.EmailColumn)
+            && Headers.ValueEquals(other.Headers)
+            && Data.ValueEquals(other.Data)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ListId);
+        hash.AddValue(Offset);
+        hash.AddValue(Count);
+        hash.AddValue(TotalCount);
+        hash.AddValue(EmailColumn);
+        hash.AddValue(Headers);
+        hash.AddValue(Data);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

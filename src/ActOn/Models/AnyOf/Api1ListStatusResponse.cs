@@ -81,6 +81,57 @@ public record Api1ListStatusResponse
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(Api1ListStatusResponse)} holds no value.");
     }
+
+    public virtual bool Equals(Api1ListStatusResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetSuccessfulResponse(out var value) => other.TryGetSuccessfulResponse(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetJobRunning(out var value) => other.TryGetJobRunning(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetJobPending(out var value) => other.TryGetJobPending(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetSuccessfulResponse(out var successfulResponseValue))
+        {
+            hash.Add(0);
+            hash.AddValue(successfulResponseValue);
+        }
+        else if (TryGetJobRunning(out var jobRunningValue))
+        {
+            hash.Add(1);
+            hash.AddValue(jobRunningValue);
+        }
+        else if (TryGetJobPending(out var jobPendingValue))
+        {
+            hash.Add(2);
+            hash.AddValue(jobPendingValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(3);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class Api1ListStatusResponseConverter : JsonConverter<Api1ListStatusResponse>

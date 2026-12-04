@@ -31,14 +31,14 @@ public sealed class Logo
     /// Add a logo
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponseWithStatus"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddALogoError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Add a logo image file or URL to your account.
     /// </remarks>
-    public Task<Api1LogoResponse1> AddALogo(AddALogoRequest request,
+    public Task<Api1LogoResponseWithStatus> AddALogo(AddALogoRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -48,7 +48,7 @@ public sealed class Logo
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<Api1LogoResponse1>(),
+            JsonResponse.Create<Api1LogoResponseWithStatus>(),
             AddALogoError.Response,
             _auth.Sec0,
             requestOptions,
@@ -58,14 +58,14 @@ public sealed class Logo
     /// Delete a logo
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponse4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponseDeleteALogo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteALogoError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Delete the specified logo from your account.
     /// </remarks>
-    public Task<Api1LogoResponse4> DeleteALogo(DeleteALogoRequest request,
+    public Task<Api1LogoResponseDeleteALogo> DeleteALogo(DeleteALogoRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -75,7 +75,7 @@ public sealed class Logo
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<Api1LogoResponse4>(),
+            JsonResponse.Create<Api1LogoResponseDeleteALogo>(),
             DeleteALogoError.Response,
             _auth.Sec0,
             requestOptions,
@@ -85,14 +85,14 @@ public sealed class Logo
     /// Get a logo
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponse2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponseGetALogo"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetALogoError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Gets the specified logo from your account.
     /// </remarks>
-    public Task<Api1LogoResponse2> GetALogo(GetALogoRequest request,
+    public Task<Api1LogoResponseGetALogo> GetALogo(GetALogoRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -102,7 +102,7 @@ public sealed class Logo
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Api1LogoResponse2>(),
+            JsonResponse.Create<Api1LogoResponseGetALogo>(),
             GetALogoError.Response,
             _auth.Sec0,
             requestOptions,
@@ -111,7 +111,7 @@ public sealed class Logo
     /// <summary>
     /// Get logo list
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -137,14 +137,14 @@ public sealed class Logo
     /// Update a logo
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1LogoResponseWithStatus"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateALogoError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Updates the information for an existing logo in your logo repository.
     /// </remarks>
-    public Task<Api1LogoResponse1> UpdateALogo(UpdateALogoRequest request,
+    public Task<Api1LogoResponseWithStatus> UpdateALogo(UpdateALogoRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -154,7 +154,7 @@ public sealed class Logo
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<Api1LogoResponse1>(),
+            JsonResponse.Create<Api1LogoResponseWithStatus>(),
             UpdateALogoError.Response,
             _auth.Sec0,
             requestOptions,

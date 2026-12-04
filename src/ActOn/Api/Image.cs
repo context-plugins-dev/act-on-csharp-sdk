@@ -33,7 +33,7 @@ public sealed class Image
     /// Add an image
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddAnImageError"/> when the server returns an error response.</exception>
@@ -61,14 +61,14 @@ public sealed class Image
     /// Delete an image
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ImageResponse2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ImageResponseDeleteAnImage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAnImageError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Delete an image (by id) from your account. To obtain a list of all images in the account the associated ids, use Get image list
     /// </remarks>
-    public Task<Api1ImageResponse2> DeleteAnImage(DeleteAnImageRequest request,
+    public Task<Api1ImageResponseDeleteAnImage> DeleteAnImage(DeleteAnImageRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -78,7 +78,7 @@ public sealed class Image
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<Api1ImageResponse2>(),
+            JsonResponse.Create<Api1ImageResponseDeleteAnImage>(),
             DeleteAnImageError.Response,
             _auth.Sec0,
             requestOptions,
@@ -88,14 +88,14 @@ public sealed class Image
     /// Get an image
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ImageResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ImageResponseGetAnImage"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get the image, specified by Act-On id, from the account. To obtain a list of all images in the account the associated ids, use Get image list.
     /// </remarks>
-    public Task<Api1ImageResponse1> GetAnImage(GetAnImageRequest request,
+    public Task<Api1ImageResponseGetAnImage> GetAnImage(GetAnImageRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -105,7 +105,7 @@ public sealed class Image
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<Api1ImageResponse1>(),
+            JsonResponse.Create<Api1ImageResponseGetAnImage>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -114,7 +114,7 @@ public sealed class Image
     /// <summary>
     /// Get image list
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="Api1ImageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -140,7 +140,7 @@ public sealed class Image
     /// Update an image
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>

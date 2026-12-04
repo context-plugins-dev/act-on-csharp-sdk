@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// The merge strategy to use for the import
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MergeStrategy>))]
-public sealed record MergeStrategy : OpenStringEnum<MergeStrategy>
+public sealed class MergeStrategy : OpenStringEnum<MergeStrategy>
 {
     private MergeStrategy(string value) : base(value)
     {

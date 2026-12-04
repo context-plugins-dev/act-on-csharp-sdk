@@ -5,7 +5,7 @@ using ActOn.Core.Enum;
 namespace ActOn.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<UpsertContactPolicy>))]
-public sealed record UpsertContactPolicy : OpenStringEnum<UpsertContactPolicy>
+public sealed class UpsertContactPolicy : OpenStringEnum<UpsertContactPolicy>
 {
     private UpsertContactPolicy(string value) : base(value)
     {

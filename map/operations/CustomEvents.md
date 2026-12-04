@@ -11,7 +11,7 @@ Accessor: `client.CustomEvents` · Source: `src/ActOn/Api/CustomEvents.cs` · 2 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetUploadCustomEventStatus(GetUploadCustomEventStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -22,7 +22,7 @@ Accessor: `client.CustomEvents` · Source: `src/ActOn/Api/CustomEvents.cs` · 2 
 
 - **Auth**: `options.Sec0`
 - **Signature**: `UploadCustomEvents(UploadCustomEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

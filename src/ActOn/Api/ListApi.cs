@@ -34,14 +34,14 @@ public sealed class ListApi
     /// Add a contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListRecordResponse4"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListRecordResponseAddAContact"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="AddAContactError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Add a contact record to the specified list.
     /// </remarks>
-    public Task<Api1ListRecordResponse4> AddAContact(AddAContactRequest request,
+    public Task<Api1ListRecordResponseAddAContact> AddAContact(AddAContactRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -51,7 +51,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             FormUrlEncodedRequest.Create(new Param("RAW_BODY", request.RawBody)),
-            JsonResponse.Create<Api1ListRecordResponse4>(),
+            JsonResponse.Create<Api1ListRecordResponseAddAContact>(),
             AddAContactError.Response,
             _auth.Sec0,
             requestOptions,
@@ -61,14 +61,14 @@ public sealed class ListApi
     /// Create a new list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Create a new list in your account.
     /// </remarks>
-    public Task<object> CreateANewList(CreateANewListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CreateANewList(CreateANewListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -78,7 +78,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -88,7 +88,7 @@ public sealed class ListApi
     /// Delete a contact
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListRecordResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAContactError"/> when the server returns an error response.</exception>
@@ -115,14 +115,14 @@ public sealed class ListApi
     /// Delete a list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Delete the specified list from your account.
     /// </remarks>
-    public Task<object> DeleteAList(DeleteAListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> DeleteAList(DeleteAListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -132,7 +132,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -142,14 +142,14 @@ public sealed class ListApi
     /// Delete records from a list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListRecordResponse2"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListRecordResponseDeleteRecordsFromAList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Delete multiple records from the specified list.
     /// </remarks>
-    public Task<Api1ListRecordResponse2> DeleteRecordsFromAList(DeleteRecordsFromAListRequest request,
+    public Task<Api1ListRecordResponseDeleteRecordsFromAList> DeleteRecordsFromAList(DeleteRecordsFromAListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -159,7 +159,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<Api1ListRecordResponse2>(),
+            JsonResponse.Create<Api1ListRecordResponseDeleteRecordsFromAList>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -169,7 +169,7 @@ public sealed class ListApi
     /// Download List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -206,14 +206,14 @@ public sealed class ListApi
     /// Get contact from list based on cookie ID or e-mail
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactFromListBasedOnCookieIdOrEMailError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Gets a contact record from a list based on a cookie ID and/or email address.
     /// </remarks>
-    public Task<object> GetContactFromListBasedOnCookieIdOrEMail(GetContactFromListBasedOnCookieIdOrEMailRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactFromListBasedOnCookieIdOrEMail(GetContactFromListBasedOnCookieIdOrEMailRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -223,7 +223,7 @@ public sealed class ListApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GetContactFromListBasedOnCookieIdOrEMailError.Response,
             _auth.Sec0,
             requestOptions,
@@ -233,15 +233,15 @@ public sealed class ListApi
     /// Get contact history and score
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Download a contact record from your account.
     /// For information about how to get a contact record when you do not know the record's recID and only have their email address, please review question #8 on our API FAQ
     /// </remarks>
-    public Task<object> GetContactHistoryAndScore(GetContactHistoryAndScoreRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactHistoryAndScore(GetContactHistoryAndScoreRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -251,7 +251,7 @@ public sealed class ListApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -261,7 +261,7 @@ public sealed class ListApi
     /// Get contact record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetContactRecordError"/> when the server returns an error response.</exception>
@@ -289,14 +289,14 @@ public sealed class ListApi
     /// Get contact record ID based on cookie value
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Gets a contact record ID from your account based on a cookie ID.
     /// </remarks>
-    public Task<object> GetContactRecordIdBasedOnCookieValue(GetContactRecordIdBasedOnCookieValueRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetContactRecordIdBasedOnCookieValue(GetContactRecordIdBasedOnCookieValueRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -306,7 +306,7 @@ public sealed class ListApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -316,14 +316,14 @@ public sealed class ListApi
     /// Get hard bounce list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get a list of hard bounces associated with the account.
     /// </remarks>
-    public Task<object> GetHardBounceList(GetHardBounceListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetHardBounceList(GetHardBounceListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -338,7 +338,7 @@ public sealed class ListApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -348,7 +348,7 @@ public sealed class ListApi
     /// Get list of Act-On Assets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -379,7 +379,7 @@ public sealed class ListApi
     /// Get list upload status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListStatusResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetListUploadStatusError"/> when the server returns an error response.</exception>
@@ -406,14 +406,14 @@ public sealed class ListApi
     /// Get Opt Out List
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get a list of spam complaints from your account.
     /// </remarks>
-    public Task<object> GetOptOutList(GetOptOutListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetOptOutList(GetOptOutListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -428,7 +428,7 @@ public sealed class ListApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -438,7 +438,7 @@ public sealed class ListApi
     /// Get rejected records from an upload
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRejectedRecordsFromAnUploadError"/> when the server returns an error response.</exception>
@@ -465,14 +465,14 @@ public sealed class ListApi
     /// Get spam complaint list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Get a list of spam complaints from your account.
     /// </remarks>
-    public Task<object> GetSpamComplaintList(GetSpamComplaintListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GetSpamComplaintList(GetSpamComplaintListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -487,7 +487,7 @@ public sealed class ListApi
             [],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -497,11 +497,11 @@ public sealed class ListApi
     /// Remove Opt Outs
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
-    public Task<object> RemoveOptOuts1(RemoveOptOuts1Request request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> RemoveOptOuts1(RemoveOptOuts1Request request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -511,7 +511,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -521,7 +521,7 @@ public sealed class ListApi
     /// Update a contact by record ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListRecordResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateAContactByRecordIdError"/> when the server returns an error response.</exception>
@@ -549,14 +549,14 @@ public sealed class ListApi
     /// Update optout list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Update or Merge to an existing optout list.
     /// </remarks>
-    public Task<object> UpdateOptoutList(UpdateOptoutListRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpdateOptoutList(UpdateOptoutListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -566,7 +566,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,
@@ -576,14 +576,14 @@ public sealed class ListApi
     /// Update or merge a list
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="Api1ListResponseUpdateOrMergeAList"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateOrMergeAListError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Update or Merge to an existing Act-On list.
     /// </remarks>
-    public Task<Api1ListResponse1> UpdateOrMergeAList(UpdateOrMergeAListRequest request,
+    public Task<Api1ListResponseUpdateOrMergeAList> UpdateOrMergeAList(UpdateOrMergeAListRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -593,7 +593,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<Api1ListResponse1>(),
+            JsonResponse.Create<Api1ListResponseUpdateOrMergeAList>(),
             UpdateOrMergeAListError.Response,
             _auth.Sec0,
             requestOptions,
@@ -603,9 +603,9 @@ public sealed class ListApi
     /// Upsert a contact record by email
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Update an existing record or insert a new contact record using the email address that you specify using the following logic:
@@ -617,7 +617,7 @@ public sealed class ListApi
     /// Please take note that this means that any duplicate records are NOT updated.
     /// </para>
     /// </remarks>
-    public Task<object> UpsertAContactRecordByEmail(UpsertAContactRecordByEmailRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> UpsertAContactRecordByEmail(UpsertAContactRecordByEmailRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -627,7 +627,7 @@ public sealed class ListApi
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Put,
             FormUrlEncodedRequest.Create(new Param("RAW_BODY", request.RawBody)),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             RawErrorResponse.Instance,
             _auth.Sec0,
             requestOptions,

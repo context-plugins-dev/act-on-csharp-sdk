@@ -17,5 +17,5 @@ public sealed record UpdateFielddefinitionRequest
     /// </summary>
     public required string FieldId { get; init; }
 
-    public UclV2SchemaFieldRequest1? Body { get; init; }
+    public UclV2SchemaFieldRequestUpdateFielddefinition? Body { get; init; }
 }

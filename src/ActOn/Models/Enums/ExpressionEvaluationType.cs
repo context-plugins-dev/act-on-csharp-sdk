@@ -5,7 +5,7 @@ using ActOn.Core.Enum;
 namespace ActOn.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ExpressionEvaluationType>))]
-public sealed record ExpressionEvaluationType : OpenStringEnum<ExpressionEvaluationType>
+public sealed class ExpressionEvaluationType : OpenStringEnum<ExpressionEvaluationType>
 {
     private ExpressionEvaluationType(string value) : base(value)
     {

@@ -17,5 +17,5 @@ public sealed record UpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdat
     /// </summary>
     public required string SegmentId { get; init; }
 
-    public UclV2SegmentRequest1? Body { get; init; }
+    public UclV2SegmentRequestUpdateSegmentIfItsADirectSelectSegmentOnlyTheNameCanBeUpdated? Body { get; init; }
 }

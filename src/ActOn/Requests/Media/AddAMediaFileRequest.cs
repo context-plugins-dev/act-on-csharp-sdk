@@ -7,5 +7,5 @@ namespace ActOn.Requests.Media;
 /// </summary>
 public sealed record AddAMediaFileRequest
 {
-    public Api1MediaRequest1? Body { get; init; }
+    public Api1MediaRequestAddAMediaFile? Body { get; init; }
 }

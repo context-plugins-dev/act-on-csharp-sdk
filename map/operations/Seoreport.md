@@ -11,7 +11,7 @@ Accessor: `client.Seoreport` · Source: `src/ActOn/Api/Seoreport.cs` · 1 operat
 - **Auth**: `options.Sec0`
 - **Signature**: `GetANewSeoReport(GetANewSeoReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `keyword` ← `Keyword`, `url` ← `Url`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |

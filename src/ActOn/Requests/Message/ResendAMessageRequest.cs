@@ -12,5 +12,5 @@ public sealed record ResendAMessageRequest
     /// </summary>
     public required string Msgid { get; init; }
 
-    public Api1MessageSendRequest1? Body { get; init; }
+    public Api1MessageSendRequestResendAMessage? Body { get; init; }
 }

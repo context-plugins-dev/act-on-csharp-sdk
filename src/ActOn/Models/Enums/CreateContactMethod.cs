@@ -5,7 +5,7 @@ using ActOn.Core.Enum;
 namespace ActOn.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CreateContactMethod>))]
-public sealed record CreateContactMethod : OpenStringEnum<CreateContactMethod>
+public sealed class CreateContactMethod : OpenStringEnum<CreateContactMethod>
 {
     private CreateContactMethod(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace ActOn.Models.Enums;
 /// Pagination strategy to use. Defaults to OFFSET if not specified.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PageStrategy>))]
-public sealed record PageStrategy : OpenStringEnum<PageStrategy>
+public sealed class PageStrategy : OpenStringEnum<PageStrategy>
 {
     private PageStrategy(string value) : base(value)
     {

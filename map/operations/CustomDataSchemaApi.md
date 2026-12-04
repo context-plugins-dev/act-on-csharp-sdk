@@ -12,9 +12,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Auth**: `options.BearerAuth`
 - **Signature**: `AddFields(AddFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<AddFieldsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -30,9 +30,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Signature**: `CreateSchema(CreateSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `Body`
 - **Query params (wire ← C#)**: `dryRun` ← `DryRun`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CreateSchemaError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -48,9 +48,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Signature**: `DeleteAllSchemas(DeleteAllSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
 - **Query params (wire ← C#)**: `hard` ← `Hard`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteAllSchemasError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -64,9 +64,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Auth**: `options.BearerAuth`
 - **Signature**: `DeleteFields(DeleteFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteFieldsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -81,9 +81,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Signature**: `DeleteSchema(DeleteSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`
 - **Query params (wire ← C#)**: `hard` ← `Hard`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteSchemaError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -97,9 +97,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetAllSchemas(GetAllSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetAllSchemasError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -113,9 +113,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetSchema(GetSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetSchemaError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [404, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -129,9 +129,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Auth**: `options.BearerAuth`
 - **Signature**: `UpdateFields(UpdateFieldsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateFieldsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -146,9 +146,9 @@ Accessor: `client.CustomDataSchemaApi` · Source: `src/ActOn/Api/CustomDataSchem
 - **Auth**: `options.BearerAuth`
 - **Signature**: `UpdateSchema(UpdateSchemaRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateSchemaError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

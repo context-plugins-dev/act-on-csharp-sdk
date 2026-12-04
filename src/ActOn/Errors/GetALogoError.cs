@@ -9,35 +9,36 @@ namespace ActOn.Errors;
 
 public sealed class GetALogoError : ApiError
 {
-    private readonly Optional<Api1Logo404Error1> _api1Logo404Error1Value;
+    private readonly Optional<Api1Logo404ErrorModel> _api1Logo404ErrorModelValue;
 
-    private GetALogoError(Optional<Api1Logo404Error1> api1Logo404Error1Value,
+    private GetALogoError(Optional<Api1Logo404ErrorModel> api1Logo404ErrorModelValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _api1Logo404Error1Value = api1Logo404Error1Value;
+        _api1Logo404ErrorModelValue = api1Logo404ErrorModelValue;
     }
 
-    private static GetALogoError AsApi1Logo404Error1(Api1Logo404Error1 value) =>
-        new(Optional<Api1Logo404Error1>.Some(value), default);
+    private static GetALogoError AsApi1Logo404ErrorModel(Api1Logo404ErrorModel value) =>
+        new(Optional<Api1Logo404ErrorModel>.Some(value), default);
 
     private static GetALogoError AsFallback(RawError value) => new(default, Optional<RawError>.Some(value));
 
-    public bool TryGetApi1Logo404Error1([NotNullWhen(true)] out Api1Logo404Error1? value) =>
-        _api1Logo404Error1Value.TryGetValue(out value);
+    public bool TryGetApi1Logo404ErrorModel([NotNullWhen(true)] out Api1Logo404ErrorModel? value) =>
+        _api1Logo404ErrorModelValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<Api1Logo404Error1, TResult> onApi1Logo404Error1,
+    public TResult Match<TResult>(Func<Api1Logo404ErrorModel, TResult> onApi1Logo404ErrorModel,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetApi1Logo404Error1(out var api1Logo404Error1Value) => onApi1Logo404Error1(
-                api1Logo404Error1Value),
+            _ when TryGetApi1Logo404ErrorModel(out var api1Logo404ErrorModelValue) => onApi1Logo404ErrorModel(
+                api1Logo404ErrorModelValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(GetALogoError)} holds no value.")
         };
 
-    public void Match(Action<Api1Logo404Error1> onApi1Logo404Error1, Action<RawError> otherwise)
+    public void Match(Action<Api1Logo404ErrorModel> onApi1Logo404ErrorModel, Action<RawError> otherwise)
     {
-        if (TryGetApi1Logo404Error1(out var api1Logo404Error1Value)) onApi1Logo404Error1(api1Logo404Error1Value);
+        if (TryGetApi1Logo404ErrorModel(out var api1Logo404ErrorModelValue)) onApi1Logo404ErrorModel(
+            api1Logo404ErrorModelValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(GetALogoError)} holds no value.");
     }
@@ -45,7 +46,7 @@ public sealed class GetALogoError : ApiError
     private static Task<GetALogoError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            404 => response.Json<Api1Logo404Error1>().As(AsApi1Logo404Error1),
+            404 => response.Json<Api1Logo404ErrorModel>().As(AsApi1Logo404ErrorModel),
             _ => response.RawBody().As(AsFallback)
         };
 

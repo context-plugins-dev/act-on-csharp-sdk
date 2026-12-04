@@ -1,4 +1,8 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using ActOn.Core.Extensions;
 using ActOn.Core.Models;
 
 namespace ActOn.Models;
@@ -87,7 +91,11 @@ public record UclV2ContactEmailRequest
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("customFields")]
-    public object? CustomFields { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? CustomFields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// The contact's Act-On date of birth in format YYY-MM-DD
@@ -245,4 +253,92 @@ public record UclV2ContactEmailRequest
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(UclV2ContactEmailRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return ActonPrimaryScore.ValueEquals(other.ActonPrimaryScore)
+            && BusinessCity.ValueEquals(other.BusinessCity)
+            && BusinessCountry.ValueEquals(other.BusinessCountry)
+            && BusinessFax.ValueEquals(other.BusinessFax)
+            && BusinessPhone.ValueEquals(other.BusinessPhone)
+            && BusinessState.ValueEquals(other.BusinessState)
+            && BusinessStreet.ValueEquals(other.BusinessStreet)
+            && BusinessWebsite.ValueEquals(other.BusinessWebsite)
+            && BusinessZip.ValueEquals(other.BusinessZip)
+            && Company.ValueEquals(other.Company)
+            && CreatedDate.ValueEquals(other.CreatedDate)
+            && CustomFields.ValueEquals(other.CustomFields)
+            && DateOfBirth.ValueEquals(other.DateOfBirth)
+            && Department.ValueEquals(other.Department)
+            && Email.ValueEquals(other.Email)
+            && ExternalId.ValueEquals(other.ExternalId)
+            && FirstName.ValueEquals(other.FirstName)
+            && HomePhone.ValueEquals(other.HomePhone)
+            && Id.ValueEquals(other.Id)
+            && LastName.ValueEquals(other.LastName)
+            && LegacyRecordId.ValueEquals(other.LegacyRecordId)
+            && MiddleName.ValueEquals(other.MiddleName)
+            && MobilePhone.ValueEquals(other.MobilePhone)
+            && ObjectType.ValueEquals(other.ObjectType)
+            && PersonalCity.ValueEquals(other.PersonalCity)
+            && PersonalCountry.ValueEquals(other.PersonalCountry)
+            && PersonalState.ValueEquals(other.PersonalState)
+            && PersonalStreet.ValueEquals(other.PersonalStreet)
+            && PersonalWebsite.ValueEquals(other.PersonalWebsite)
+            && PersonalZip.ValueEquals(other.PersonalZip)
+            && Picture.ValueEquals(other.Picture)
+            && Timezone.ValueEquals(other.Timezone)
+            && Title.ValueEquals(other.Title)
+            && UpdatedDate.ValueEquals(other.UpdatedDate)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(ActonPrimaryScore);
+        hash.AddValue(BusinessCity);
+        hash.AddValue(BusinessCountry);
+        hash.AddValue(BusinessFax);
+        hash.AddValue(BusinessPhone);
+        hash.AddValue(BusinessState);
+        hash.AddValue(BusinessStreet);
+        hash.AddValue(BusinessWebsite);
+        hash.AddValue(BusinessZip);
+        hash.AddValue(Company);
+        hash.AddValue(CreatedDate);
+        hash.AddValue(CustomFields);
+        hash.AddValue(DateOfBirth);
+        hash.AddValue(Department);
+        hash.AddValue(Email);
+        hash.AddValue(ExternalId);
+        hash.AddValue(FirstName);
+        hash.AddValue(HomePhone);
+        hash.AddValue(Id);
+        hash.AddValue(LastName);
+        hash.AddValue(LegacyRecordId);
+        hash.AddValue(MiddleName);
+        hash.AddValue(MobilePhone);
+        hash.AddValue(ObjectType);
+        hash.AddValue(PersonalCity);
+        hash.AddValue(PersonalCountry);
+        hash.AddValue(PersonalState);
+        hash.AddValue(PersonalStreet);
+        hash.AddValue(PersonalWebsite);
+        hash.AddValue(PersonalZip);
+        hash.AddValue(Picture);
+        hash.AddValue(Timezone);
+        hash.AddValue(Title);
+        hash.AddValue(UpdatedDate);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

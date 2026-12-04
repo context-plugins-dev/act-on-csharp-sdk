@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using ActOn.Core;
@@ -31,7 +33,7 @@ public sealed class Token
     /// Grant-Type Password
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TokenGrantTypePasswordResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GrantTypePasswordError"/> when the server returns an error response.</exception>
@@ -61,11 +63,11 @@ public sealed class Token
     /// <summary>
     /// Grant-Type Password (Scott)
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GrantTypePasswordScottError"/> when the server returns an error response.</exception>
-    public Task<object> GrantTypePasswordScott(RequestOptions? requestOptions = null,
+    public Task<IReadOnlyDictionary<string, JsonElement>> GrantTypePasswordScott(RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
             _server.Default("/token"),
@@ -74,7 +76,7 @@ public sealed class Token
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             EmptyBody.Instance,
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             GrantTypePasswordScottError.Response,
             _auth.Sec0,
             requestOptions,

@@ -12,9 +12,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `CreateDataset(CreateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<CreateDatasetError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -29,9 +29,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `DeleteDataset(DeleteDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Identifier`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteDatasetError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -45,9 +45,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `DeleteIds(DeleteIdsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Identifier`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DeleteIdsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -62,9 +62,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `DescribeDataset(DescribeDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Identifier`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<DescribeDatasetError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -94,9 +94,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `GetJobStatus(GetJobStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `JobId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GetJobStatusError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -111,9 +111,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Signature**: `IngestFile(IngestFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Identifier`, `File`
 - **Query params (wire ← C#)**: `ingestMode` ← `IngestMode`, `createNewDataset` ← `CreateNewDataset`, `abortOnInvalidRow` ← `AbortOnInvalidRow`, `description` ← `Description`, `fileType` ← `FileType`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<IngestFileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -129,9 +129,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Signature**: `IngestJsonStream(IngestJsonStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Identifier`, `IngestMode`, `AbortOnInvalidRow`
 - **Query params (wire ← C#)**: `ingestMode` ← `IngestMode`, `abortOnInvalidRow` ← `AbortOnInvalidRow`, `description` ← `Description`, `createNewDataset` ← `CreateNewDataset`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<IngestJsonStreamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -145,9 +145,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `ListAllDatasets(ListAllDatasetsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ListAllDatasetsError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -161,9 +161,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `ListDatasetsBySchemaId(ListDatasetsBySchemaIdRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ListDatasetsBySchemaIdError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -177,9 +177,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `UpdateDataset(UpdateDatasetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `Identifier`, `Body`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<UpdateDatasetError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 404, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 404, 409] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -194,9 +194,9 @@ Accessor: `client.CustomDataDatasetApi` · Source: `src/ActOn/Api/CustomDataData
 - **Auth**: `options.BearerAuth`
 - **Signature**: `ValidateFile(ValidateFileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AccountId`, `ObjectId`, `File`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<ValidateFileError>` — **Case A (typed)**
-- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetHttpErrorResponse([NotNullWhen(true)] out HttpErrorResponse? value)` [400, 401, 500] · `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [403, 409, 415] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

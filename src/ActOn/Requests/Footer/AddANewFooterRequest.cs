@@ -7,5 +7,5 @@ namespace ActOn.Requests.Footer;
 /// </summary>
 public sealed record AddANewFooterRequest
 {
-    public Api1FooterRequest1? Body { get; init; }
+    public Api1FooterRequestAddANewFooter? Body { get; init; }
 }

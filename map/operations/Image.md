@@ -12,43 +12,43 @@ Accessor: `client.Image` · Source: `src/ActOn/Api/Image.cs` · 5 operations
 - **Signature**: `AddAnImage(AddAnImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `JsonElement`
 - **Error**: `ApiException<AddAnImageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApi1Image400Error1([NotNullWhen(true)] out Api1Image400Error1? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApi1Image400ErrorAddAnImage([NotNullWhen(true)] out Api1Image400ErrorAddAnImage? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `AddAnImageRequest` | `src/ActOn/Requests/Image/AddAnImageRequest.cs` |
 | `Api1ImageRequest` | `src/ActOn/Models/Api1ImageRequest.cs` |
 | `AddAnImageError` | `src/ActOn/Errors/AddAnImageError.cs` |
-| `Api1Image400Error1` | `src/ActOn/Models/Api1Image400Error1.cs` |
+| `Api1Image400ErrorAddAnImage` | `src/ActOn/Models/Api1Image400ErrorAddAnImage.cs` |
 
 ### DeleteAnImage
 
 - **Auth**: `options.Sec0`
 - **Signature**: `DeleteAnImage(DeleteAnImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `Api1ImageResponse2`
+- **Returns**: `Api1ImageResponseDeleteAnImage`
 - **Error**: `ApiException<DeleteAnImageError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApi1Image404Error1([NotNullWhen(true)] out Api1Image404Error1? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApi1Image404ErrorDeleteAnImage([NotNullWhen(true)] out Api1Image404ErrorDeleteAnImage? value)` [404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `DeleteAnImageRequest` | `src/ActOn/Requests/Image/DeleteAnImageRequest.cs` |
-| `Api1ImageResponse2` | `src/ActOn/Models/Api1ImageResponse2.cs` |
+| `Api1ImageResponseDeleteAnImage` | `src/ActOn/Models/Api1ImageResponseDeleteAnImage.cs` |
 | `DeleteAnImageError` | `src/ActOn/Errors/DeleteAnImageError.cs` |
-| `Api1Image404Error1` | `src/ActOn/Models/Api1Image404Error1.cs` |
+| `Api1Image404ErrorDeleteAnImage` | `src/ActOn/Models/Api1Image404ErrorDeleteAnImage.cs` |
 
 ### GetAnImage
 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetAnImage(GetAnImageRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `Api1ImageResponse1`
+- **Returns**: `Api1ImageResponseGetAnImage`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
 | --- | --- |
 | `GetAnImageRequest` | `src/ActOn/Requests/Image/GetAnImageRequest.cs` |
-| `Api1ImageResponse1` | `src/ActOn/Models/Api1ImageResponse1.cs` |
+| `Api1ImageResponseGetAnImage` | `src/ActOn/Models/Api1ImageResponseGetAnImage.cs` |
 
 ### GetImageList
 
@@ -72,5 +72,5 @@ Accessor: `client.Image` · Source: `src/ActOn/Api/Image.cs` · 5 operations
 | Type | Source |
 | --- | --- |
 | `UpdateAnImageRequest` | `src/ActOn/Requests/Image/UpdateAnImageRequest.cs` |
-| `Api1ImageRequest1` | `src/ActOn/Models/Api1ImageRequest1.cs` |
+| `Api1ImageRequestUpdateAnImage` | `src/ActOn/Models/Api1ImageRequestUpdateAnImage.cs` |
 

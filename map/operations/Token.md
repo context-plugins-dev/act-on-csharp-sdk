@@ -12,7 +12,7 @@ Accessor: `client.Token` · Source: `src/ActOn/Api/Token.cs` · 2 operations
   - required: `Username`, `Password`, `ClientId`, `ClientSecret`
 - **Returns**: `TokenGrantTypePasswordResponse`
 - **Error**: `ApiException<GrantTypePasswordError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [401, 403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [401, 403] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -24,9 +24,9 @@ Accessor: `client.Token` · Source: `src/ActOn/Api/Token.cs` · 2 operations
 
 - **Auth**: `options.Sec0`
 - **Signature**: `GrantTypePasswordScott(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<GrantTypePasswordScottError>` — **Case A (typed)**
-- **Error accessors**: `TryGetAnonymousObject([NotNullWhen(true)] out object? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |

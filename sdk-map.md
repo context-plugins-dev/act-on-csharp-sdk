@@ -8,7 +8,7 @@
 | --- | --- |
 | SDK display name | Act On |
 | Root namespace | `ActOn` |
-| Target framework | `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
+| Target frameworks | `net10.0`, `netstandard2.0` (C# `LangVersion 14`, `Nullable enable`) |
 | API spec version | `2.0` |
 | Generator | APIMatic |
 
@@ -21,7 +21,7 @@ All `Source` paths on this map and its sub-pages are relative to the **SDK root*
 ## Getting a client
 
 ```csharp
-var httpClient = new HttpClient();
+var httpClient = new HttpClient { Timeout = Timeout.InfiniteTimeSpan };
 // TODO: configure more client options here
 var options = new ActOnClientOptions
 {
@@ -55,7 +55,8 @@ All `ActOnClientOptions` properties (source: `src/ActOn/ActOnClientOptions.cs`):
 | `Logging` | `LoggingOptions` |
 | `TimeProvider` | `TimeProvider` |
 | `Server` | `ServerOptions` |
-| `StreamReadTimeout` | `TimeSpan?` |
+| `Timeout` | `TimeSpan` |
+| `StreamReadTimeout` | `TimeSpan` |
 | `Hooks` | `IReadOnlyList<SdkHook>` |
 | `Sec0` | `string?` |
 | `Sec0Provider` | `CredentialProvider<string>?` |
@@ -64,19 +65,16 @@ All `ActOnClientOptions` properties (source: `src/ActOn/ActOnClientOptions.cs`):
 
 `ServerEnvironment` (source: `src/ActOn/Servers/ServerEnvironment.cs`, namespace `ActOn.Servers`)
 
-`RetryOptions` members (namespace `ActOn.Core.Configuration` — add `using ActOn.Core.Configuration;`; source: `src/ActOn/Core/Configuration/RetryOptions.cs`; all members are `required`, so build a full instance or start from `RetryOptions.Default()`):
+`RetryOptions` members (namespace `ActOn.Core.Configuration` — add `using ActOn.Core.Configuration;`; source: `src/ActOn/Core/Configuration/RetryOptions.cs`; every member has a default, so set only what you change, and `RetryOptions.Disabled()` turns retries off):
 
-| Member | Type |
-| --- | --- |
-| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` |
-| `HttpMethodsToRetry` | `IReadOnlyList<HttpMethod>` |
-| `MaxRetries` | `int` |
-| `Delay` | `TimeSpan` |
-| `Timeout` | `TimeSpan?` |
-| `BackOffFactor` | `int` |
-| `UseExponentialBackoff` | `bool` |
-| `MaxJitter` | `TimeSpan` |
-| `OnRetry` | `Action<RetryAttempt>?` |
+| Member | Type | Default |
+| --- | --- | --- |
+| `StatusCodesToRetry` | `IReadOnlyList<HttpStatusCode>` | 408, 425, 429, 500, 502, 503, 504 |
+| `IdempotentMethods` | `IReadOnlyList<HttpMethod>` | `GET`, `HEAD`, `PUT`, `DELETE`, `OPTIONS` |
+| `MaxRetries` | `int` | 3 |
+| `Delay` | `TimeSpan` | 1 s |
+| `BackoffFactor` | `double` | 2 |
+| `MaxJitter` | `TimeSpan` | 500 ms |
 
 ---
 
@@ -238,5 +236,5 @@ A required credential you never configured fails the call with `AuthSchemeExcept
 | `Default` | `https://api.actonsoftware.com` | `options.Server.Default.Production.BaseUrl` |
 | `DefaultCustomObjectsServiceCustomDataDatasetApi` | `https://api.actonsoftware.com/custom-objects` | `options.Server.DefaultCustomObjectsServiceCustomDataDatasetApi.Production.BaseUrl` |
 
-Retry/resilience is configurable via `options.Retry` (`RetryOptions`, backed by Polly).
+Retry/resilience is configurable via `options.Retry` (`RetryOptions`) and `options.Timeout`, the per-attempt timeout.
 

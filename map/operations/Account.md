@@ -10,6 +10,6 @@ Accessor: `client.Account` · Source: `src/ActOn/Api/Account.cs` · 1 operation
 
 - **Auth**: `options.Sec0`
 - **Signature**: `GetDefinedEmailSenders(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
-- **Returns**: `object`
+- **Returns**: `IReadOnlyDictionary<string, JsonElement>`
 - **Error**: `ApiException<RawError>` — **Case B**
 
